@@ -153,7 +153,9 @@ var PHOTOS=['05-ribbed','12-curve','06-pink','11-fabric','15-disc','07-arc','14-
 var $=function(i){return document.getElementById(i)};
 var MARK='<svg viewBox="0 0 24 24" fill="none" stroke="#bdbdbd" stroke-width="1.4"><path d="M4 4h16v16H4z"/><path d="M4 16l5-5 4 4 3-3 4 4"/></svg>';
 function pad(n){return ('00'+n).slice(-3)}
-function tile(img){return '<div class="img">'+(img?'<img loading="lazy" alt="" src="'+img+'">':MARK)+'</div>'}
+/* Where each photo is anchored inside its tile (horizontal vertical). Default is centre. */
+var FOCUS={'41-woman':'50% 14%','43-women':'50% 26%'};
+function tile(img){var f='';if(img){var k=img.replace(/^.*\//,'').replace(/\.jpg$/,'');if(FOCUS[k])f=' style="object-position:'+FOCUS[k]+'"'}return '<div class="img">'+(img?'<img loading="lazy" alt="" src="'+img+'"'+f+'>':MARK)+'</div>'}
 /* projects */
 $('projects').innerHTML=PROJECTS.map(function(p,i){return '<a class="card" href="#project" data-lock="'+p.id+'">'+tile(p.img)+'<p class="cap"><b>'+p.t+' :</b> <span>'+p.s+'</span></p><p class="meta">P - '+pad(i+1)+' <i>/</i> <em>'+p.y+' · Password protected</em></p></a>'}).join('');
 /* concepts */
