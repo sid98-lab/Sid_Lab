@@ -16,15 +16,19 @@ button{font:inherit}
 header{display:flex;justify-content:space-between;align-items:center;padding:28px 64px 0}
 .logo{display:block;width:70px;height:auto}
 nav{display:flex;gap:clamp(24px,5vw,72px)}
-nav a{font-size:17px;color:#444;padding-bottom:3px;border-bottom:1px solid transparent}
+nav a{font-size:17px;color:#444;padding-bottom:3px;position:relative}
 nav a:hover{color:#000}
-nav a.on{color:#000;border-bottom-color:#888}
+nav a.on{color:#000}
 main{padding:0 46px 80px}
 .view{display:none}.view.on{display:block}
 .tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:12px clamp(24px,4vw,56px);padding:56px 0 52px}
-.tabs button{background:none;border:0;cursor:pointer;color:var(--mid);font-size:15px;padding:0 0 2px;border-bottom:1px solid transparent}
+.tabs button{background:none;border:0;cursor:pointer;color:var(--mid);font-size:15px;padding:0 0 3px;position:relative}
 .tabs button:hover{color:#000}
-.tabs button.on{color:#000;border-bottom-color:#999}
+.tabs button.on{color:#000}
+/* underline grows from the centre out to both sides */
+nav a::after,.tabs button::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:#888;transform:scaleX(0);transform-origin:center;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+nav a.on::after,.tabs button.on::after{transform:scaleX(1)}
+@media(prefers-reduced-motion:reduce){nav a::after,.tabs button::after{transition:none}}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
 .grid.top{padding-top:56px}
 .card{display:block;cursor:pointer;background:none;border:0;padding:0;text-align:left;width:100%;color:inherit}
@@ -98,11 +102,11 @@ footer{padding:26px 46px;border-top:1px solid var(--line);font-size:13px;color:#
 <body>
 <header>
   <a href="#project" aria-label="Home"><svg class="logo" viewBox="0 0 51 29" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22.2607 2H2V13.377H20.5859V28.5049H18.5859V15.377H0V0H22.2607V2ZM48.4209 15.1309H29.834V26.4482H50.1045V28.4482H27.834V13.1309H46.4209V0.00488281H48.4209V15.1309Z" fill="#246888"/></svg></a>
-  <nav><a href="#project" data-v="project">Project</a><a href="#concept" data-v="concept">Concept</a><a href="#about" data-v="about">About Me</a><a href="#resume" data-v="resume">Resume</a></nav>
+  <nav><a href="#project" data-v="project">Project</a><a href="#lab" data-v="lab">Lab</a><a href="#about" data-v="about">About Me</a><a href="#resume" data-v="resume">Resume</a></nav>
 </header>
 <main>
   <section class="view" id="v-project"><div class="grid top" id="projects"></div></section>
-  <section class="view" id="v-concept"><div class="tabs" id="tabs"></div><div class="grid" id="concepts"></div></section>
+  <section class="view" id="v-lab"><div class="tabs" id="tabs"></div><div class="grid" id="concepts"></div></section>
   <section class="view" id="v-about"><div class="doc">
     <h1>HMI and UI/UX designer for medical devices.</h1>
     <p>I design the interfaces of a robotic-assisted knee revision surgery system (TNETRA), from layouts and flows to the visual system that surgeons read at a glance in the operating room.</p>
@@ -165,7 +169,8 @@ function drawC(){var h;
  else{var L=CONCEPTS.map(function(c,i){c.i=i;return c}).filter(function(c){return !cur||c.c===cur});
  h=L.length?L.map(function(c){return '<button class="card" data-c="'+c.i+'">'+tile(c.img)+'<p class="cap"><b>'+c.t+' :</b> <span>'+c.s+'</span></p><p class="meta">C - '+pad(c.i+1)+' <i>/</i> <em>'+c.y+'</em></p></button>'}).join(''):'<div class="empty">Nothing here yet.</div>'}
  $('concepts').innerHTML=h;
- $('tabs').innerHTML=TABS.map(function(t){return '<button data-t="'+t+'"'+(t===cur?' class="on"':'')+'>'+t+'</button>'}).join('')}
+ if(!$('tabs').children.length)$('tabs').innerHTML=TABS.map(function(t){return '<button data-t="'+t+'">'+t+'</button>'}).join('');
+ [].forEach.call($('tabs').children,function(b){b.classList.toggle('on',b.getAttribute('data-t')===cur)})}
 drawC();
 $('tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var t=b.getAttribute('data-t');cur=cur===t?null:t;drawC()});
 /* viewer */
@@ -176,8 +181,8 @@ $('lb').addEventListener('click',function(e){var d=e.target.closest('[data-d]');
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){$('lb').classList.remove('on');$('gate').classList.remove('on');$('case').classList.remove('on');$('ci').innerHTML='';document.body.style.overflow=''}
  if($('lb').classList.contains('on')&&lbS.length>1&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){lbN=(lbN+(e.key==='ArrowRight'?1:lbS.length-1))%lbS.length;lbDraw()}});
 /* routing */
-var V=['project','concept','about','resume'],T={project:'Project',concept:'Concept',about:'About Me',resume:'Resume'};
-function route(){var h=(location.hash||'#project').slice(1);if(V.indexOf(h)<0)h='project';
+var V=['project','lab','about','resume'],T={project:'Project',lab:'Lab',about:'About Me',resume:'Resume'};
+function route(){var h=(location.hash||'#project').slice(1);if(h==='concept')h='lab';if(V.indexOf(h)<0)h='project';
  V.forEach(function(v){$('v-'+v).classList.toggle('on',v===h)});
  document.querySelectorAll('nav a').forEach(function(a){a.classList.toggle('on',a.getAttribute('data-v')===h)});
  document.title=T[h]+' — Sibi Siddharth';window.scrollTo(0,0)}

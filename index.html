@@ -16,15 +16,19 @@ button{font:inherit}
 header{display:flex;justify-content:space-between;align-items:center;padding:28px 64px 0}
 .logo{display:block;width:70px;height:auto}
 nav{display:flex;gap:clamp(24px,5vw,72px)}
-nav a{font-size:17px;color:#444;padding-bottom:3px;border-bottom:1px solid transparent}
+nav a{font-size:17px;color:#444;padding-bottom:3px;position:relative}
 nav a:hover{color:#000}
-nav a.on{color:#000;border-bottom-color:#888}
+nav a.on{color:#000}
 main{padding:0 46px 80px}
 .view{display:none}.view.on{display:block}
 .tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:12px clamp(24px,4vw,56px);padding:56px 0 52px}
-.tabs button{background:none;border:0;cursor:pointer;color:var(--mid);font-size:15px;padding:0 0 2px;border-bottom:1px solid transparent}
+.tabs button{background:none;border:0;cursor:pointer;color:var(--mid);font-size:15px;padding:0 0 3px;position:relative}
 .tabs button:hover{color:#000}
-.tabs button.on{color:#000;border-bottom-color:#999}
+.tabs button.on{color:#000}
+/* underline grows from the centre out to both sides */
+nav a::after,.tabs button::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:#888;transform:scaleX(0);transform-origin:center;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+nav a.on::after,.tabs button.on::after{transform:scaleX(1)}
+@media(prefers-reduced-motion:reduce){nav a::after,.tabs button::after{transition:none}}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
 .grid.top{padding-top:56px}
 .card{display:block;cursor:pointer;background:none;border:0;padding:0;text-align:left;width:100%;color:inherit}
@@ -98,11 +102,11 @@ footer{padding:26px 46px;border-top:1px solid var(--line);font-size:13px;color:#
 <body>
 <header>
   <a href="#project" aria-label="Home"><svg class="logo" viewBox="0 0 51 29" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22.2607 2H2V13.377H20.5859V28.5049H18.5859V15.377H0V0H22.2607V2ZM48.4209 15.1309H29.834V26.4482H50.1045V28.4482H27.834V13.1309H46.4209V0.00488281H48.4209V15.1309Z" fill="#246888"/></svg></a>
-  <nav><a href="#project" data-v="project">Project</a><a href="#concept" data-v="concept">Concept</a><a href="#about" data-v="about">About Me</a><a href="#resume" data-v="resume">Resume</a></nav>
+  <nav><a href="#project" data-v="project">Project</a><a href="#lab" data-v="lab">Lab</a><a href="#about" data-v="about">About Me</a><a href="#resume" data-v="resume">Resume</a></nav>
 </header>
 <main>
   <section class="view" id="v-project"><div class="grid top" id="projects"></div></section>
-  <section class="view" id="v-concept"><div class="tabs" id="tabs"></div><div class="grid" id="concepts"></div></section>
+  <section class="view" id="v-lab"><div class="tabs" id="tabs"></div><div class="grid" id="concepts"></div></section>
   <section class="view" id="v-about"><div class="doc">
     <h1>HMI and UI/UX designer for medical devices.</h1>
     <p>I design the interfaces of a robotic-assisted knee revision surgery system (TNETRA), from layouts and flows to the visual system that surgeons read at a glance in the operating room.</p>
@@ -165,7 +169,8 @@ function drawC(){var h;
  else{var L=CONCEPTS.map(function(c,i){c.i=i;return c}).filter(function(c){return !cur||c.c===cur});
  h=L.length?L.map(function(c){return '<button class="card" data-c="'+c.i+'">'+tile(c.img)+'<p class="cap"><b>'+c.t+' :</b> <span>'+c.s+'</span></p><p class="meta">C - '+pad(c.i+1)+' <i>/</i> <em>'+c.y+'</em></p></button>'}).join(''):'<div class="empty">Nothing here yet.</div>'}
  $('concepts').innerHTML=h;
- $('tabs').innerHTML=TABS.map(function(t){return '<button data-t="'+t+'"'+(t===cur?' class="on"':'')+'>'+t+'</button>'}).join('')}
+ if(!$('tabs').children.length)$('tabs').innerHTML=TABS.map(function(t){return '<button data-t="'+t+'">'+t+'</button>'}).join('');
+ [].forEach.call($('tabs').children,function(b){b.classList.toggle('on',b.getAttribute('data-t')===cur)})}
 drawC();
 $('tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var t=b.getAttribute('data-t');cur=cur===t?null:t;drawC()});
 /* viewer */
@@ -176,8 +181,8 @@ $('lb').addEventListener('click',function(e){var d=e.target.closest('[data-d]');
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){$('lb').classList.remove('on');$('gate').classList.remove('on');$('case').classList.remove('on');$('ci').innerHTML='';document.body.style.overflow=''}
  if($('lb').classList.contains('on')&&lbS.length>1&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){lbN=(lbN+(e.key==='ArrowRight'?1:lbS.length-1))%lbS.length;lbDraw()}});
 /* routing */
-var V=['project','concept','about','resume'],T={project:'Project',concept:'Concept',about:'About Me',resume:'Resume'};
-function route(){var h=(location.hash||'#project').slice(1);if(V.indexOf(h)<0)h='project';
+var V=['project','lab','about','resume'],T={project:'Project',lab:'Lab',about:'About Me',resume:'Resume'};
+function route(){var h=(location.hash||'#project').slice(1);if(h==='concept')h='lab';if(V.indexOf(h)<0)h='project';
  V.forEach(function(v){$('v-'+v).classList.toggle('on',v===h)});
  document.querySelectorAll('nav a').forEach(function(a){a.classList.toggle('on',a.getAttribute('data-v')===h)});
  document.title=T[h]+' — Sibi Siddharth';window.scrollTo(0,0)}
@@ -186,7 +191,7 @@ addEventListener('hashchange',route);route();
 <script>
 /* Password-protected projects: each case study is AES-256-GCM encrypted (PBKDF2-SHA256) and only decrypted in the browser with the right password. */
 (function(){
-var VAULT=/*VAULT*/{"01": {"s": "kaJW0+mWO2FxTVSNVZNmkg==", "n": "BE0dE8ky6RIlmKX/", "i": 250000, "c": "yz3RSGhBYz110y56VFnrrNVvS5Id8We/300s2aLFQPNbCcXHmKkJxS8sFmUUn6uC1vTuUWonJuU9Hi+cUTCifdJMpOz1fehsYJapSAzXscHv+tVFPp/Z4wKVV7NPF4v/gX98kNuB8cWDeqtnehcsVVv0h8YlXzyCORnyADDPqWIA0vHo2YsbMPpxiTdHdSi0Ja5CZWoKznBs0UEmQIrAyMif6uTzBYJFVP44u5jZHvjzSFVNkuuAyiB09KUphVJmzH4pSrNx7MbttLBmk4CSNHC+pGImwdxRKS7Gaey4th0p7ptK2hAwUvF+Iobwpd56sWUPjkJPrMKY74GuD02L7CtDam4rp0rNwlr6ymX4apbJ+hE32TBBgcNPbM8="}, "02": {"s": "L+UVXivCcg+zuWKKqtTuLw==", "n": "2eGi0US2UIvoYqL5", "i": 250000, "c": "80Rwq3KhjdzB3XIB+GyA4SCCmzKXoHZ9FcuM2BgdTmDyEccxBMv6spOzbgUJzRQ52uj5gqLTfRjWChikl/hFm4ueLzYM6pH7ixkJOBMfYQsF3FSWMeL9zFbGW1L+RTSNvk7BNg6Zw50f5ksEXNWFb0Uz2fx9I8/U+cnjcXFjuTYDWXT8Fv6rJHUV8l1R2y60hPQ2rb3VEUO6z6qEpBfWxiQZILp5e6PUq/tq7h0MvOj6QWIyTvDIZv2Q3FjCEd8sWPuRpQ8lm9fbYydZGQDtrwEw76cakgJxqJfP99KmQswMud8ThWOj7WMXGb9lSodpc9t+MilG/xFHRh4Q4ocVmPc/xUvlSa/37dc134r80ddr5iXNuqeM2oD/DklKPRZUijBdiliC4XhoI+d89Q=="}, "03": {"s": "MBaiiiFmvZ7iDwEu8Y2gZw==", "n": "Mcta8c1Nq8zVxdiK", "i": 250000, "c": "DTVi9DtnQLBV5919/qLj47OYJmyUVB5PmfXtPhZTgrC2aHdZZeWXBOX/9PjUg7qIEDk9VAvSTFKB6dj0naQhkSPigfDzk51q68OTj+VNtA0FMD0WR9FBx4Wh6rIX3iAXqqgSVBAXeeKjPrIpwLprASjK6DcHXeIpHPqTNM9UFQ6Y5Ghvkahj0V5eTEJvg4dm9pU5wF9UK8CKUMnZ+5aa0lqVE8uI6yhDkpVb8NDQtgmCKK80JPkXMZBHwMe89FRlOYlU7IgfuaKIR5vGXsKvoA0WpKnJw97bSLU58YzYZtvRizUruyrG+m/kVuR9HwEVuEHnFvXQkg1mba+2xiNDuPCbqA0n9bQc6V2DUEpk4rafBGHyNBrVo9tPtihfVR7LNnjgWNoeO1SmyDc="}}/*END*/;
+var VAULT=/*VAULT*/{"01": {"s": "SwgyB4+pgpvXUZd7K0n49A==", "n": "Z6GQza77cSodaFFF", "i": 250000, "c": "PFg1ASnRfi507XV0sQ6h7ppU9dGggx3ZmS0bU910vJKhmq5PVkATF0niEsNdYSzQ4AKnMMdAZq/lK+l6vbk4VskbTDzUJA5m7qZvBMehGATMU0Z3Gw0ngBA1NkXLdhixK9wJFdJn6WZisAWMjM7RSA+iX5X0Ov9+G79xXK/ZYMyxaVcrkJrP/9qjbbyjWze7igC4wSGJxIk/0QnFU0NIIJKHRyOOvWExoUzLWYZy5RPr6CPDGJtBIs0dD5JAcQzwjbbWIge6HxbrsF7adFTn3aSdg9yBsaJMcf/9VGq5Y/V1cs8IRGWCGTAv6KfNtQLK7ILrghG3lWcUZxO+fw4Ka0roJsukTFEPx5T57Cd4wLgaOJtesPHxUTv7vYY="}, "02": {"s": "Fulzphr2JOVHJKxC4ZJWmw==", "n": "XCXnd6VEF29Zh0wa", "i": 250000, "c": "toO+JuRx+3z/m2yiFWHb/RCt5tczl5eOwaBvhLeKNJhapXTpGqL5bOaPRZZJBQEe7tYgmEOj8Glkiys3OQvKczEfSK5HMJGFH3K2dtJCAZnkvQrP9YF7Z3XV8hP4oRHw4RsuXJVttKFyt5q8d5gENlJuEG2fUjPiXZtYypWDEMtTlsan6c23U/hgG+fRmkIG6G8lbKZfB2byh3pjCbB+SKDAvyPK2t3kmHZeUW7N0Gid9vj3lPLevxK+4qBp1H3VNuTT0ZCAzrZVdLTlidY8qH04LhIWtLaJ+P2n6kQjG/kM2wZlL42sLq+VwtJTEG+7p7Zq+Yq/HcC4rGizBrHPMFAeRSXje+H0A1kAurvA69o2bvoHqv+TYH96J0ume4mFbuzmT5YS5xiSFAgOcQ=="}, "03": {"s": "AFbliy/jltegYFEQIfnTmw==", "n": "dE01y3BILjeHFHHD", "i": 250000, "c": "vWxliCNePDbAazHD60lnFCqdvJsJIDONhkeUqj/OHCyuYdsYdNWZz+w4uRfXl+iDt4qsKB9wzx8ITZcFnf3PdIUsaM/HSM7sA/9HJ2YoUeCCgi0IuUhTOdzXagijbrRjlRP1woZy1jU9jvWJS2xzjU671+6vJ0ve5oULIShJ6ocFWvwUVKy1mtykaaRv7N3YLadEhtCw6XsZolPZoThKuW34Xtz0gpVEztZ0Dy/OaedFkE3ow6KBGv3wnAg8vlC/Cy+uE0jJ0rXAXUuUgTBMSuOcnS8Ht+9TtXD4/WJrb/On2gY+I2MfPBq5nEHjoAU7ybAQ5CxSrWyLQWO2RwGXUVbhBXaaVubV7jsN+vVvyaxkfohJlyKjQbMnjTAuCF/FHj8CB370lrWAqTA="}}/*END*/;
 var gate=document.getElementById('gate'),pw=document.getElementById('gpw'),err=document.getElementById('gerr'),cs=document.getElementById('case'),ci=document.getElementById('ci'),cur=null;
 function b64(x){var b=atob(x),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
 async function open(id,pass){var v=VAULT[id];if(!v)throw 0;
