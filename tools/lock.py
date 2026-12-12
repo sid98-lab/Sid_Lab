@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Encrypt case studies into portfolio.html.
 Usage: python3 lock.py "your password"
-Put each project's HTML in case-studies/01.html, 02.html, 03.html (optional; placeholders are used if missing).
+Put each project's HTML in case-studies/01.html … 05.html (optional; placeholders are used if missing).
 Reads portfolio.src.html (with the /*VAULT*/{}/*END*/ marker) and writes portfolio.html."""
 import sys,os,json,base64,re
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 from cryptography.hazmat.primitives import hashes
 pw=sys.argv[1].encode(); IT=250000
-T={'01':'TNETRA','02':'Regulatory-ready design','03':'Office Automation Bot'}
+T={'01':'Ortho Rev Design System','02':'Ortho Rev Intra-op – Revision GUI','03':'Ortho Rev Management Tool','04':'Quantino X GUI Revamp','05':'Health Dashboard – EHR & Mobile App'}
 b=lambda x:base64.b64encode(x).decode()
 vault={}
 for k,t in T.items():

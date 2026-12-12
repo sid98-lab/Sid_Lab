@@ -41,6 +41,7 @@ nav a.on::after,.tabs button.on::after{transform:scaleX(1)}
 .meta{margin:2px 0 0;font-size:12.5px;color:#777}
 .meta i{font-style:normal;color:#e24b3a}
 .meta em{font-style:normal;color:var(--dim)}
+.intro{max-width:62ch;margin:-20px auto 44px;text-align:center;color:var(--mid);font-size:15px;line-height:1.65}
 .empty{grid-column:1/-1;text-align:center;color:var(--dim);padding:60px 0}
 /* text pages */
 .doc{max-width:760px;margin:0 auto;padding:70px 0 20px}
@@ -106,7 +107,7 @@ footer{padding:26px 46px;border-top:1px solid var(--line);font-size:13px;color:#
 </header>
 <main>
   <section class="view" id="v-project"><div class="grid top" id="projects"></div></section>
-  <section class="view" id="v-lab"><div class="tabs" id="tabs"></div><div class="grid" id="concepts"></div></section>
+  <section class="view" id="v-lab"><div class="tabs" id="tabs"></div><p class="intro" id="intro" hidden></p><div class="grid" id="concepts"></div></section>
   <section class="view" id="v-about"><div class="doc">
     <h1>HMI and UI/UX designer for medical devices.</h1>
     <p>I design the interfaces of a robotic-assisted knee revision surgery system (TNETRA), from layouts and flows to the visual system that surgeons read at a glance in the operating room.</p>
@@ -137,45 +138,52 @@ footer{padding:26px 46px;border-top:1px solid var(--line);font-size:13px;color:#
 /* ---------- EDIT HERE ---------- */
 /* img: path or URL of an image (optional). Leave '' for a plain tile. */
 var PROJECTS=[
- {id:'01',t:'TNETRA',s:'HMI for robotic knee revision surgery',y:2026,img:''},
- {id:'02',t:'Regulatory-ready design',s:'Compliance-led GUI decisions',y:2026,img:''},
- {id:'03',t:'Office Automation Bot',s:'WhatsApp bus and lunch workflows',y:2026,img:''}
+ {id:'01',t:'Ortho Rev Design System',c:'Design System',y:'',img:''},
+ {id:'02',t:'Ortho Rev Intra-op \u2013 Revision GUI',c:'Surgical HMI',y:'',img:''},
+ {id:'03',t:'Ortho Rev Management Tool',c:'Product Design',y:'',img:''},
+ {id:'04',t:'Quantino X',c:'GUI Revamp',y:'',img:''},
+ {id:'05',t:'Health Dashboard \u2013 EHR & Mobile App',c:'Healthcare UX',y:'',img:''}
 ];
-var TABS=['AI Build','Brand Identity','Motion','Reading','Short story','Photography'];
-/* slides: optional list of image paths shown in the viewer */
-var CONCEPTS=[
- {t:'The Dot',s:'Android app',c:'AI Build',y:2026,img:'',slides:[]},
- {t:'Crew',s:'Watch app',c:'AI Build',y:2026,img:'',slides:[]},
- {t:'LoopChat',s:'Chat concept',c:'AI Build',y:2026,img:'',slides:[]},
- {t:'Tokenomy',s:'Concept',c:'AI Build',y:2026,img:'',slides:[]},
- {t:'Emergency portal',s:'Government WhatsApp service',c:'AI Build',y:2026,img:'',slides:[]},
- {t:'Oru Thugal',s:'A particle, a short story',c:'Short story',y:2026,img:'',slides:[]}
-];
+/* Lab tabs, in order. code = prefix used in the serial number. */
+var TABS=['AI Build','Micro Interaction','Case Study','Storytelling','Poster','Photography'];
+var CODE={'AI Build':'AI','Micro Interaction':'MI','Case Study':'CS','Storytelling':'ST','Poster':'PO','Photography':'PH'};
+/* y: year (leave '' until known). img: thumbnail path. slides: extra images for the viewer. */
+var CONCEPTS=[].concat(
+ [['The Dot','Mobile App'],['Claude \u00d7 Crew','Watch OS'],['Designer Touch','Tool'],['Med Validation','Tool'],['Design System \u2013 Maintenance','Agentic AI'],['N1 Dream Catcher','Agentic AI'],['DHF \u2013 Traceability & Requirement Documents','Agentic AI'],['Proofreading','Figma Plugin'],['DS Swap','Figma Plugin'],['IEC 62366 & Accessibility','Figma Plugin'],['Version Control','Figma Plugin'],['Lunch App','AI Bot'],['WhatsApp','AI Bot']].map(function(a){return {t:a[0],c:a[1],tab:'AI Build'}}),
+ [['Token Share','Motion'],['Satellite OS','Onboarding Experience'],['Ripple Effect','Onboarding Experience'],['Share Text','Micro Interaction'],['Loop Chat','Chat Box']].map(function(a){return {t:a[0],c:a[1],tab:'Micro Interaction'}}),
+ [['XR Kalvi','UX Case Study'],['Design Thinking','UX Design'],['Uzhavan Book','UI/UX Design'],['Design Process in Medical Devices','Article'],['Design Evaluation & Data Visualization in Medical Devices','Article'],['Heuristic Evaluation \u2013 Medical Devices','Article']].map(function(a){return {t:a[0],c:a[1],tab:'Case Study'}}),
+ [['The Particle','Two-Ended Short Story'],['Omnarchy / The World','Short Story'],['Omnarchy / Echo','Short Story'],['Omnarchy / The Lost','Short Story'],['Rebirth','VR Comics'],['Lucid Dream \u2013 Physical Realm','VR Experiment'],['Sangarsh','VR Film']].map(function(a){return {t:a[0],c:a[1],tab:'Storytelling'}})
+).map(function(o){o.y=o.y||'';o.img=o.img||'';o.slides=o.slides||[];return o});
+/* Optional line shown above a tab's grid */
+var INTRO={'Storytelling':'I dream in philosophical science fiction. My stories explore the depth of human emotion inside sci-fi worlds, and every piece here is an experiment.'};
 /* Photography: files in photos/ (shown under the Photography tab) */
 var PHOTOS=['05-ribbed','12-curve','06-pink','11-fabric','15-disc','07-arc','14-earth','18-thorns','30-shells','39-dandelion','20-fireworks','37-rope','35-tools','36-hammer','38-bag','40-books','03-octagon','21-vault','23-arches','22-minaret','26-dome','27-charminar','24-tomb','25-ruin','19-tower','48-jeep','29-river','34-manora','41-woman','42-girl','43-women','44-fishwoman','33-statue','28-buddha','47-monkeys','45-crows','46-cows','31-dog','32-egret'].map(function(n){return 'photos/'+n+'.jpg'});
 /* ------------------------------- */
 var $=function(i){return document.getElementById(i)};
 var MARK='<svg viewBox="0 0 24 24" fill="none" stroke="#bdbdbd" stroke-width="1.4"><path d="M4 4h16v16H4z"/><path d="M4 16l5-5 4 4 3-3 4 4"/></svg>';
 function pad(n){return ('00'+n).slice(-3)}
+function meta(code,n,y){return '<p class="meta">'+code+' - '+pad(n)+(y?' <i>/</i> <em>'+y+'</em>':'')+'</p>'}
+function cap(t,c){return '<p class="cap"><b>'+t+' :</b> <span>'+c+'</span></p>'}
 /* Where each photo is anchored inside its tile (horizontal vertical). Default is centre. */
 var FOCUS={'41-woman':'50% 14%','43-women':'50% 26%'};
 function tile(img){var f='';if(img){var k=img.replace(/^.*\//,'').replace(/\.jpg$/,'');if(FOCUS[k])f=' style="object-position:'+FOCUS[k]+'"'}return '<div class="img">'+(img?'<img loading="lazy" alt="" src="'+img+'"'+f+'>':MARK)+'</div>'}
 /* projects */
-$('projects').innerHTML=PROJECTS.map(function(p,i){return '<a class="card" href="#project" data-lock="'+p.id+'">'+tile(p.img)+'<p class="cap"><b>'+p.t+' :</b> <span>'+p.s+'</span></p><p class="meta">P - '+pad(i+1)+' <i>/</i> <em>'+p.y+' · Password protected</em></p></a>'}).join('');
+$('projects').innerHTML=PROJECTS.map(function(p,i){return '<a class="card" href="#project" data-lock="'+p.id+'" aria-label="'+p.t+' (password protected)">'+tile(p.img)+cap(p.t,p.c)+meta('P',i+1,p.y)+'</a>'}).join('');
 /* concepts */
-var cur=null;
+var cur=TABS[0];
 function drawC(){var h;
  if(cur==='Photography'){h=PHOTOS.map(function(p,i){return '<button class="card ph" data-p="'+i+'">'+tile(p)+'<p class="meta">PH - '+pad(i+1)+'</p></button>'}).join('')}
- else{var L=CONCEPTS.map(function(c,i){c.i=i;return c}).filter(function(c){return !cur||c.c===cur});
- h=L.length?L.map(function(c){return '<button class="card" data-c="'+c.i+'">'+tile(c.img)+'<p class="cap"><b>'+c.t+' :</b> <span>'+c.s+'</span></p><p class="meta">C - '+pad(c.i+1)+' <i>/</i> <em>'+c.y+'</em></p></button>'}).join(''):'<div class="empty">Nothing here yet.</div>'}
+ else{var L=CONCEPTS.map(function(c,i){c.i=i;return c}).filter(function(c){return c.tab===cur});
+ h=L.length?L.map(function(c,j){return '<button class="card" data-c="'+c.i+'">'+tile(c.img)+cap(c.t,c.c)+meta(CODE[c.tab],j+1,c.y)+'</button>'}).join(''):'<div class="empty">Nothing here yet.</div>'}
  $('concepts').innerHTML=h;
+ $('intro').textContent=INTRO[cur]||'';$('intro').hidden=!INTRO[cur];
  if(!$('tabs').children.length)$('tabs').innerHTML=TABS.map(function(t){return '<button data-t="'+t+'">'+t+'</button>'}).join('');
  [].forEach.call($('tabs').children,function(b){b.classList.toggle('on',b.getAttribute('data-t')===cur)})}
 drawC();
-$('tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var t=b.getAttribute('data-t');cur=cur===t?null:t;drawC()});
+$('tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cur=b.getAttribute('data-t');drawC()});
 /* viewer */
 var lbS=[],lbN=0,lbC=null;
-function lbDraw(){var s=lbS[lbN];$('lbimg').innerHTML=s?'<img alt="" src="'+s+'">':MARK;$('lbt').innerHTML=lbC?'<b>'+lbC.t+' :</b> <span>'+lbC.s+'</span>':'<span>'+pad(lbN+1)+' / '+pad(lbS.length)+'</span>';$('lbd').innerHTML=lbS.length>1&&lbS.length<=8?lbS.map(function(_,i){return '<i data-d="'+i+'"'+(i===lbN?' class="on"':'')+'></i>'}).join(''):''}
+function lbDraw(){var s=lbS[lbN];$('lbimg').innerHTML=s?'<img alt="" src="'+s+'">':MARK;$('lbt').innerHTML=lbC?'<b>'+lbC.t+' :</b> <span>'+lbC.c+'</span>':'<span>'+pad(lbN+1)+' / '+pad(lbS.length)+'</span>';$('lbd').innerHTML=lbS.length>1&&lbS.length<=8?lbS.map(function(_,i){return '<i data-d="'+i+'"'+(i===lbN?' class="on"':'')+'></i>'}).join(''):''}
 $('concepts').addEventListener('click',function(e){var p=e.target.closest('[data-p]');if(p){lbC=null;lbS=PHOTOS;lbN=+p.getAttribute('data-p');lbDraw();$('lb').classList.add('on');return}var b=e.target.closest('[data-c]');if(!b)return;lbC=CONCEPTS[+b.getAttribute('data-c')];lbS=lbC.slides&&lbC.slides.length?lbC.slides:(lbC.img?[lbC.img]:[]);lbN=0;lbDraw();$('lb').classList.add('on')});
 $('lb').addEventListener('click',function(e){var d=e.target.closest('[data-d]');if(d){lbN=+d.getAttribute('data-d');lbDraw();return}if(lbS.length>8&&e.target.closest('.big')){var r=e.target.closest('.big').getBoundingClientRect();lbN=(lbN+(e.clientX>r.left+r.width/2?1:lbS.length-1))%lbS.length;lbDraw();return}$('lb').classList.remove('on')});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){$('lb').classList.remove('on');$('gate').classList.remove('on');$('case').classList.remove('on');$('ci').innerHTML='';document.body.style.overflow=''}
