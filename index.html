@@ -60,7 +60,8 @@ main{padding:0 46px 80px}
 .card.ph img{filter:grayscale(1);transition:filter .45s ease}
 .card.ph:hover img,.card.ph:focus-visible img{filter:grayscale(0)}
 @media(hover:none){.card.ph img{filter:none}}
-#lb .big:has(img){background:transparent}
+#lb .big:has(img){background:none;aspect-ratio:auto;width:auto;max-height:none}
+#lb .big:has(img) img{width:auto;height:auto;max-width:92vw;max-height:78vh;object-fit:initial;background:none;display:block}
 #lb .big svg{width:60px;height:60px;opacity:.5}
 #lb .t{margin:16px 0 0;font-size:15px;text-align:center}
 #lb .t span{color:var(--dim)}
@@ -147,7 +148,7 @@ var CONCEPTS=[
  {t:'Oru Thugal',s:'A particle, a short story',c:'Short story',y:2026,img:'',slides:[]}
 ];
 /* Photography: files in photos/ (shown under the Photography tab) */
-var PHOTOS=['03-octagon','04-lotus','05-ribbed','06-pink','07-arc','10-foam','11-fabric','12-curve','14-earth','15-disc','18-thorns','19-tower','20-fireworks','21-vault','22-minaret','23-arches','24-tomb','25-ruin','26-dome','27-charminar','28-buddha','29-river','30-shells','31-dog','32-egret','33-statue','34-manora','35-tools','36-hammer','37-rope','38-bag'].map(function(n){return 'photos/'+n+'.jpg'});
+var PHOTOS=['05-ribbed','12-curve','06-pink','11-fabric','15-disc','07-arc','14-earth','18-thorns','30-shells','39-dandelion','20-fireworks','37-rope','35-tools','36-hammer','38-bag','40-books','03-octagon','21-vault','23-arches','22-minaret','26-dome','27-charminar','24-tomb','25-ruin','19-tower','48-jeep','29-river','34-manora','41-woman','42-girl','43-women','44-fishwoman','33-statue','28-buddha','47-monkeys','45-crows','46-cows','31-dog','32-egret'].map(function(n){return 'photos/'+n+'.jpg'});
 /* ------------------------------- */
 var $=function(i){return document.getElementById(i)};
 var MARK='<svg viewBox="0 0 24 24" fill="none" stroke="#bdbdbd" stroke-width="1.4"><path d="M4 4h16v16H4z"/><path d="M4 16l5-5 4 4 3-3 4 4"/></svg>';
@@ -183,7 +184,7 @@ addEventListener('hashchange',route);route();
 <script>
 /* Password-protected projects: each case study is AES-256-GCM encrypted (PBKDF2-SHA256) and only decrypted in the browser with the right password. */
 (function(){
-var VAULT=/*VAULT*/{"01": {"s": "qbdh5o9MAznGdlOy62getw==", "n": "1zNrHKScArl3zLga", "i": 250000, "c": "Q+Hsy1bKTYMQJSYDI0DT7nxmx3o0+F1WDjMkR6XIUF/WjvDt7lVX5bbY9q9Sn1jYHumN90pWULFffyGFTysXvxGocS2VPGTlzskf4GtD7D6TlZ/4ExCWFpWX5/HjhLacFYEftxSStWmzIHx0i6EGNhVrXtUUkO45S4t+e02YW3NOlN+89o5IDsIaue2H03TUyxmW1ZlTCWX/j+oPpYMg+7T0DI/gJpa58Ugm1KncTMDxd/nL6gdXkSPqL54Qff578LS7ai1eV0kSuYYhl+pyYt7pfV34Iuvw5F66GUYRzTfktJGk8/Zhyezsh4lW7Knfn7D0c6PHY3vO+LpVR/gC7cBH6Wvv2PD1wh0KNitr+L4/3FyXRDlp2n6l1qw="}, "02": {"s": "zwnjcINaNw+g4kNXIKf7aQ==", "n": "rFrRFeHf3ZIIxW9u", "i": 250000, "c": "ok1tMKdij6BZPkiCghh2JoeCg80nSMCLsGFj6a740tGoIzbv2WEmnU9WTOzsSoW7OlnFOI2O9rIJmYtI1l8wYuPzy9Ko52PvLWxLAmmG+/BgTH6zJVa8DKptlkdyNlDNw3lAcywCxgLV4rBu8W95uXan75GqOgUGqix1Jh1t+Y2hK+CJDSRQKAAekgL5MlquBbo9+1mV2wJyxXI1iGABIxGchFfq+UECfqdwClog4fynofV9/psw5BYxsJ6qIsDpjtG7+dGVqXEBNWYieJEiWM5oE64/mRJHB8OhZ1EuxPG9NyG1KJZLV+KXTyeT1F5VvuLQpcWorWVZBlAY2xG4D1zLLsuW6M4999yAMb+jhUwUUj9kx5V4/p6ce9VChyYp95ru2Ib7XIjcXwWHRQ=="}, "03": {"s": "YQYHwKCMvThA31jfNrltwA==", "n": "SmNITwICg7DEFGOl", "i": 250000, "c": "qr3gVeamJiz+0mXOjgEauzcFRUE9JOiwfAwUEj7H/E6SvJ+nY3ncgG69cph7WirSfRk0Gk77CCj8idKpPfSvoS70I22xfXnB/LIk6XaopcfFAUNzi9KSM++1+NfTkwW3AIap/C9h7775OBZF9q4FRJDQUdaDWUuNfN7cEzJPFkOM9XbzKm6uCZSQ0MwObDKvBXiuoAJuTu0ZDRtYSPVrpKWrxibVCT36Km8Q8+Wfyna5do+E2TfjGyDMeEMFSyuSSV/oIVvVsPvYBlgiloAFQXumCxLgVqAQaaMhzCxqV2QNU/IXPFgA+0PHC33eq7EkZLVVzmHwpL8jKmjxjIzdr1XDLWXEG5jPJApXP9eFz/GzSFLVu49iRaigG0oJ5C0aQC8EvOAerdP4cNw="}}/*END*/;
+var VAULT=/*VAULT*/{"01": {"s": "YT17tG9wgTnR7vqM98MqfA==", "n": "KRYdkDLUxY3A1Zjb", "i": 250000, "c": "/U871V3/pBpgv4p+cMzgBXAstkZRCAhRlPrs67EaeUhHM+kC45K2CPnH4aAKR8HFBhx+rslQ2LZLSRHKjpTBjasYUwKe+JhdkshthoaFzfvVYOZE4lSokK2T1QRDUBOvSSPFeJekNOlHExT3P0fkOnzUsJRTtXgf7cNcQOP1PEqlURfOcYBx0rAyfUN4WKMuOD0l44wh8gZO9eSe7+829iq9llYwW1r6cWil8jysIn92gNXzx9Nvxh5KdSKp3EMLa1z1RxHp63QNMKFzwiyV7rC6pSpuKDmjqOM0wEiHmcyTSfoDtip8grnjV6+APaSoJay69R/GDLHKPKDy6j4m/5jSxnK3N+prUZIS4m77xa3ENlh9Lo0SANa1Yss="}, "02": {"s": "21lVCDFQqTZ2pMQk3X2m1A==", "n": "5MiIZnHpgvrhtf7B", "i": 250000, "c": "mLGwlrsJDAIvgCqH++f4MvY4WaHEfdtNlaeY/IO0czkkay9GNokpEojUZQUjuhdasu7l3bh28yNcUc0P+SZ1RYiF3gPPf0aAbEmT9SDeio20WIL8agLX6encBHzOZ/RYIDnd5V4RYz0p1vetB97Vr75DuUZbJoiBKldT7t8O5Vk/+bSVwMlbnwS0CtdWlGlCW7SwnAlGgPr+37VEk/238sCtAKMrrrGOFbTMTFjwzWjAeBl0oVWFlGNiDq3ZUg4jT7CK3zWK4MVSS23K5oJ6qR5UReUYohlNe3BTV7WsJ10NqaT6zaKMX915vmgRmJ7f6hYzKFGCU2NRUDEn+oNzFUMQDqpy+/lPD331z2T8w4Dz+O14eI9b9iW4lVsrSKmBmgEffnrfpSvh4d6yhw=="}, "03": {"s": "N3gEa33jMbZHVrcHM4dpJw==", "n": "fOi6KeH0PY2LNG2a", "i": 250000, "c": "vIqIE/pITqhEMZhVzAnVolp0i9/aKqn1KB5QZw7jsSrr69uTPxmyGt4cXivbqDiy4ucLixPuaLlWuHAR4wXthsuxNYy8NxDkZIfcTcnFccPr4rqPHg4g2zhQSZ7uaBQWkYsiQGMxVGyNT0jNAZe1sEZVp0GHOeCUjqwAAolbIp1rHe7NCnZCp7hnbv/L+gblffjHizFZxE4cBKOb1pDdWSAtcYkrjnwhG8CP0ltIM3FUbWtuChRKcq3bcUrrs5hlS8+X53ykxdjApHR9Uxu1TAJoaP8XOanfznyVr8LuaQxSyG5pHLV35MtRqRf5F350g7dDDlPGGA6QGcwGnbCpF5BAjRrfzJhNa9oBD5mm5Y93BWeUB/X4NzX82IDccHXkSl67o+9wkPyDSKA="}}/*END*/;
 var gate=document.getElementById('gate'),pw=document.getElementById('gpw'),err=document.getElementById('gerr'),cs=document.getElementById('case'),ci=document.getElementById('ci'),cur=null;
 function b64(x){var b=atob(x),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
 async function open(id,pass){var v=VAULT[id];if(!v)throw 0;

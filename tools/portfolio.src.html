@@ -60,7 +60,8 @@ main{padding:0 46px 80px}
 .card.ph img{filter:grayscale(1);transition:filter .45s ease}
 .card.ph:hover img,.card.ph:focus-visible img{filter:grayscale(0)}
 @media(hover:none){.card.ph img{filter:none}}
-#lb .big:has(img){background:transparent}
+#lb .big:has(img){background:none;aspect-ratio:auto;width:auto;max-height:none}
+#lb .big:has(img) img{width:auto;height:auto;max-width:92vw;max-height:78vh;object-fit:initial;background:none;display:block}
 #lb .big svg{width:60px;height:60px;opacity:.5}
 #lb .t{margin:16px 0 0;font-size:15px;text-align:center}
 #lb .t span{color:var(--dim)}
@@ -147,7 +148,7 @@ var CONCEPTS=[
  {t:'Oru Thugal',s:'A particle, a short story',c:'Short story',y:2026,img:'',slides:[]}
 ];
 /* Photography: files in photos/ (shown under the Photography tab) */
-var PHOTOS=['03-octagon','04-lotus','05-ribbed','06-pink','07-arc','10-foam','11-fabric','12-curve','14-earth','15-disc','18-thorns','19-tower','20-fireworks','21-vault','22-minaret','23-arches','24-tomb','25-ruin','26-dome','27-charminar','28-buddha','29-river','30-shells','31-dog','32-egret','33-statue','34-manora','35-tools','36-hammer','37-rope','38-bag'].map(function(n){return 'photos/'+n+'.jpg'});
+var PHOTOS=['05-ribbed','12-curve','06-pink','11-fabric','15-disc','07-arc','14-earth','18-thorns','30-shells','39-dandelion','20-fireworks','37-rope','35-tools','36-hammer','38-bag','40-books','03-octagon','21-vault','23-arches','22-minaret','26-dome','27-charminar','24-tomb','25-ruin','19-tower','48-jeep','29-river','34-manora','41-woman','42-girl','43-women','44-fishwoman','33-statue','28-buddha','47-monkeys','45-crows','46-cows','31-dog','32-egret'].map(function(n){return 'photos/'+n+'.jpg'});
 /* ------------------------------- */
 var $=function(i){return document.getElementById(i)};
 var MARK='<svg viewBox="0 0 24 24" fill="none" stroke="#bdbdbd" stroke-width="1.4"><path d="M4 4h16v16H4z"/><path d="M4 16l5-5 4 4 3-3 4 4"/></svg>';
