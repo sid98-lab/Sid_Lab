@@ -41,6 +41,20 @@ nav a.on::after,.tabs button.on::after{transform:scaleX(1)}
 .meta{margin:2px 0 0;font-size:12.5px;color:#777}
 .meta i{font-style:normal;color:#e24b3a}
 .meta em{font-style:normal;color:var(--dim)}
+.card .img{transition:outline-color .4s}
+.card.flash .img{outline:2px solid #111;outline-offset:6px}
+.st-tile{flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:22px 24px;background:#111;color:#fff;text-align:left}
+.st-tile span{font-size:clamp(22px,2.4vw,30px);font-weight:500;line-height:1.1}
+.st-tile em{font-style:normal;font-size:13px;color:#aaa;margin-top:8px}
+.card:hover .st-tile em{color:#fff}
+.vplayer{position:relative;display:block;width:100%;aspect-ratio:16/9;background:#000;margin:34px 0 8px;padding:0;border:0;cursor:pointer;overflow:hidden}
+.vplayer img{width:100%;height:100%;object-fit:cover;opacity:.8;transition:opacity .3s}
+.vplayer:hover img{opacity:.95}
+.vplayer .pl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;font-size:14px;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.vplayer .pl i{width:76px;height:76px;border-radius:50%;background:rgba(0,0,0,.45);border:1.5px solid #fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:24px;padding-left:5px}
+.vplayer iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vnote,#case .st p.vnote{font-size:13px;line-height:1.5;color:#8d8d8d;margin:0 0 30px}
+.vnote a{color:#555;border-bottom:1px solid #bbb}
 .intro{max-width:62ch;margin:-20px auto 44px;text-align:center;color:var(--mid);font-size:15px;line-height:1.65}
 .empty{grid-column:1/-1;text-align:center;color:var(--dim);padding:60px 0}
 /* text pages */
@@ -73,20 +87,7 @@ nav a.on::after,.tabs button.on::after{transform:scaleX(1)}
 #lb .dots{display:flex;gap:10px;margin-top:14px}
 #lb .dots i{width:10px;height:10px;border-radius:50%;background:#d6d6d6;cursor:pointer}
 #lb .dots i.on{background:#888}
-/* password gate + case */
-#gate{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(255,255,255,.92);padding:20px}
-#gate.on{display:flex}
-#gate .box{width:min(400px,100%);border:1px solid #ddd;background:#fff;padding:28px;box-shadow:0 12px 40px rgba(0,0,0,.08)}
-#gate h4{margin:0 0 4px;font-weight:600;font-size:17px}
-#gate p{margin:0 0 18px;color:var(--mid);font-size:14px}
-#gate input{width:100%;border:1px solid #ccc;font:inherit;font-size:15px;padding:11px 12px;outline:none;background:#fff}
-#gate input:focus{border-color:#555}
-#gate .r{display:flex;gap:10px;margin-top:14px;align-items:center}
-#gate button{font-size:14px;cursor:pointer;border:0;background:#111;color:#fff;padding:10px 20px}
-#gate button.x{background:none;color:#777;padding:10px 6px}
-#gate .err{color:#c8362a;font-size:13px;min-height:18px;margin-top:10px}
-#gate.bad .box{animation:shk .3s}
-@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+/* case study overlay */
 #case{position:fixed;inset:0;z-index:90;background:#fff;overflow:auto;display:none;padding:90px 46px 70px}
 #case.on{display:block}
 #case .cx{position:fixed;top:26px;right:46px;z-index:95;font-size:14px;background:#fff;border:1px solid #ccc;color:#222;padding:7px 14px;cursor:pointer}
@@ -131,7 +132,6 @@ footer{padding:26px 46px;border-top:1px solid var(--line);font-size:13px;color:#
 <footer><span>Sibi Siddharth</span><span>HMI / UI·UX Designer</span></footer>
 
 <div id="lb" role="dialog" aria-modal="true"><div class="big" id="lbimg"></div><p class="t" id="lbt"></p><div class="dots" id="lbd"></div></div>
-<div id="gate" role="dialog" aria-modal="true" aria-label="Password required"><form class="box" autocomplete="off"><h4>Password required</h4><p>This project is protected. Enter the password you were given.</p><input id="gpw" type="password" placeholder="Password" aria-label="Password"><div class="err" id="gerr"></div><div class="r"><button type="submit">Open</button><button type="button" class="x" id="gx">Cancel</button></div></form></div>
 <div id="case"><button class="cx" id="cx">Close</button><div class="ci" id="ci"></div></div>
 
 <script>
@@ -152,7 +152,7 @@ var CONCEPTS=[].concat(
  [['The Dot','Mobile App'],['Claude \u00d7 Crew','Watch OS'],['Designer Touch','Tool'],['Med Validation','Tool'],['Design System \u2013 Maintenance','Agentic AI'],['N1 Dream Catcher','Agentic AI'],['DHF \u2013 Traceability & Requirement Documents','Agentic AI'],['Proofreading','Figma Plugin'],['DS Swap','Figma Plugin'],['IEC 62366 & Accessibility','Figma Plugin'],['Version Control','Figma Plugin'],['Lunch App','AI Bot'],['WhatsApp','AI Bot']].map(function(a){return {t:a[0],c:a[1],tab:'AI Build'}}),
  [['Token Share','Motion'],['Satellite OS','Onboarding Experience'],['Ripple Effect','Onboarding Experience'],['Share Text','Micro Interaction'],['Loop Chat','Chat Box']].map(function(a){return {t:a[0],c:a[1],tab:'Micro Interaction'}}),
  [['XR Kalvi','UX Case Study'],['Design Thinking','UX Design'],['Uzhavan Book','UI/UX Design'],['Design Process in Medical Devices','Article'],['Design Evaluation & Data Visualization in Medical Devices','Article'],['Heuristic Evaluation \u2013 Medical Devices','Article']].map(function(a){return {t:a[0],c:a[1],tab:'Case Study'}}),
- [['The Particle','Two-Ended Short Story'],['Omnarchy / The World','Short Story'],['Omnarchy / Echo','Short Story'],['Omnarchy / The Lost','Short Story'],['Rebirth','VR Comics'],['Lucid Dream \u2013 Physical Realm','VR Experiment'],['Sangarsh','VR Film']].map(function(a){return {t:a[0],c:a[1],tab:'Storytelling'}})
+ [['The Particle','Two-Ended Short Story','particle','thumbs/particle.jpg'],['Omnarchy / The World','Short Story',null,'thumbs/omnarchy-world.jpg'],['Omnarchy / Echo','Short Story','echo','thumbs/omnarchy-echo.jpg'],['Omnarchy / The Lost','Short Story',null,'thumbs/omnarchy-lost.jpg'],['Rebirth','VR Comics','rebirth','thumbs/rebirth.jpg'],['Lucid Dream \u2013 Physical Realm','VR Experiment','lucid','thumbs/lucid-glitch-2.jpg'],['Sangharsh','360\u00b0 VR Film','sangharsh','thumbs/sangharsh.jpg']].map(function(a){return {t:a[0],c:a[1],tab:'Storytelling',story:a[2]||null,img:a[3]||''}})
 ).map(function(o){o.y=o.y||'';o.img=o.img||'';o.slides=o.slides||[];return o});
 /* Optional line shown above a tab's grid */
 var INTRO={'Storytelling':'I dream in philosophical science fiction. My stories explore the depth of human emotion inside sci-fi worlds, and every piece here is an experiment.'};
@@ -167,14 +167,16 @@ function cap(t,c){return '<p class="cap"><b>'+t+' :</b> <span>'+c+'</span></p>'}
 /* Where each photo is anchored inside its tile (horizontal vertical). Default is centre. */
 var FOCUS={'41-woman':'50% 14%','43-women':'50% 26%'};
 function tile(img){var f='';if(img){var k=img.replace(/^.*\//,'').replace(/\.jpg$/,'');if(FOCUS[k])f=' style="object-position:'+FOCUS[k]+'"'}return '<div class="img">'+(img?'<img loading="lazy" alt="" src="'+img+'"'+f+'>':MARK)+'</div>'}
+/* a readable story gets a typographic tile instead of an empty image */
+function storyTile(c){return '<div class="img st-tile"><span>'+c.t.replace(/^Omnarchy \/ /,'')+'</span><em>'+(c.c==='VR Comics'?'View the project':'Read the story')+' \u2192</em></div>'}
 /* projects */
-$('projects').innerHTML=PROJECTS.map(function(p,i){return '<a class="card" href="#project" data-lock="'+p.id+'" aria-label="'+p.t+' (password protected)">'+tile(p.img)+cap(p.t,p.c)+meta('P',i+1,p.y)+'</a>'}).join('');
+$('projects').innerHTML=PROJECTS.map(function(p,i){return '<a class="card" href="#project" data-case="'+p.id+'">'+tile(p.img)+cap(p.t,p.c)+meta('P',i+1,p.y)+'</a>'}).join('');
 /* concepts */
 var cur=TABS[0];
 function drawC(){var h;
  if(cur==='Photography'){h=PHOTOS.map(function(p,i){return '<button class="card ph" data-p="'+i+'">'+tile(p)+'<p class="meta">PH - '+pad(i+1)+'</p></button>'}).join('')}
  else{var L=CONCEPTS.map(function(c,i){c.i=i;return c}).filter(function(c){return c.tab===cur});
- h=L.length?L.map(function(c,j){return '<button class="card" data-c="'+c.i+'">'+tile(c.img)+cap(c.t,c.c)+meta(CODE[c.tab],j+1,c.y)+'</button>'}).join(''):'<div class="empty">Nothing here yet.</div>'}
+ h=L.length?L.map(function(c,j){return '<button class="card" data-c="'+c.i+'">'+(c.story&&!c.img?storyTile(c):tile(c.img))+cap(c.t,c.c)+meta(CODE[c.tab],j+1,c.y)+'</button>'}).join(''):'<div class="empty">Nothing here yet.</div>'}
  $('concepts').innerHTML=h;
  $('intro').textContent=INTRO[cur]||'';$('intro').hidden=!INTRO[cur];
  if(!$('tabs').children.length)$('tabs').innerHTML=TABS.map(function(t){return '<button data-t="'+t+'">'+t+'</button>'}).join('');
@@ -184,10 +186,22 @@ $('tabs').addEventListener('click',function(e){var b=e.target.closest('button');
 /* viewer */
 var lbS=[],lbN=0,lbC=null;
 function lbDraw(){var s=lbS[lbN];$('lbimg').innerHTML=s?'<img alt="" src="'+s+'">':MARK;$('lbt').innerHTML=lbC?'<b>'+lbC.t+' :</b> <span>'+lbC.c+'</span>':'<span>'+pad(lbN+1)+' / '+pad(lbS.length)+'</span>';$('lbd').innerHTML=lbS.length>1&&lbS.length<=8?lbS.map(function(_,i){return '<i data-d="'+i+'"'+(i===lbN?' class="on"':'')+'></i>'}).join(''):''}
-$('concepts').addEventListener('click',function(e){var p=e.target.closest('[data-p]');if(p){lbC=null;lbS=PHOTOS;lbN=+p.getAttribute('data-p');lbDraw();$('lb').classList.add('on');return}var b=e.target.closest('[data-c]');if(!b)return;lbC=CONCEPTS[+b.getAttribute('data-c')];lbS=lbC.slides&&lbC.slides.length?lbC.slides:(lbC.img?[lbC.img]:[]);lbN=0;lbDraw();$('lb').classList.add('on')});
+$('concepts').addEventListener('click',function(e){var sb=e.target.closest('[data-c]');if(sb&&CONCEPTS[+sb.getAttribute('data-c')].story&&window.openStory){openStory(CONCEPTS[+sb.getAttribute('data-c')].story);return}var p=e.target.closest('[data-p]');if(p){lbC=null;lbS=PHOTOS;lbN=+p.getAttribute('data-p');lbDraw();$('lb').classList.add('on');return}var b=e.target.closest('[data-c]');if(!b)return;lbC=CONCEPTS[+b.getAttribute('data-c')];lbS=lbC.slides&&lbC.slides.length?lbC.slides:(lbC.img?[lbC.img]:[]);lbN=0;lbDraw();$('lb').classList.add('on')});
 $('lb').addEventListener('click',function(e){var d=e.target.closest('[data-d]');if(d){lbN=+d.getAttribute('data-d');lbDraw();return}if(lbS.length>8&&e.target.closest('.big')){var r=e.target.closest('.big').getBoundingClientRect();lbN=(lbN+(e.clientX>r.left+r.width/2?1:lbS.length-1))%lbS.length;lbDraw();return}$('lb').classList.remove('on')});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){$('lb').classList.remove('on');$('gate').classList.remove('on');$('case').classList.remove('on');$('ci').innerHTML='';document.body.style.overflow=''}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){$('lb').classList.remove('on');$('case').classList.remove('on','tldr');$('ci').innerHTML='';document.body.style.overflow=''}
  if($('lb').classList.contains('on')&&lbS.length>1&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){lbN=(lbN+(e.key==='ArrowRight'?1:lbS.length-1))%lbS.length;lbDraw()}});
+/* case study controls: TL;DR switch and links out of a case study */
+document.addEventListener('click',function(e){if(!e.target.closest)return;
+ var t=e.target.closest('[data-tldr]');if(t){var on=$('case').classList.toggle('tldr');t.setAttribute('aria-checked',on?'true':'false');return}
+ var g=e.target.closest('[data-goto]');if(!g)return;
+ $('case').classList.remove('on','tldr');$('ci').innerHTML='';document.body.style.overflow='';
+ if(g.getAttribute('data-goto')==='lab'){var name=g.getAttribute('data-item'),it=null;CONCEPTS.forEach(function(c,i){if(c.t===name)it=i});
+  cur=it!==null?CONCEPTS[it].tab:TABS[0];location.hash='#lab';drawC();
+  setTimeout(function(){var el=it!==null&&document.querySelector('[data-c="'+it+'"]');if(!el)return;el.scrollIntoView({block:'center'});el.classList.add('flash');setTimeout(function(){el.classList.remove('flash')},2200)},80)}});
+/* inline video players: a poster that turns into the real player on click */
+document.addEventListener('click',function(e){var v=e.target.closest&&e.target.closest('.vplayer');if(!v||v.querySelector('iframe'))return;
+ var src=v.getAttribute('data-yt')?'https://www.youtube.com/embed/'+v.getAttribute('data-yt')+'?autoplay=1&rel=0&playsinline=1':'https://player.vimeo.com/video/'+v.getAttribute('data-vimeo')+'?autoplay=1';
+ var f=document.createElement('iframe');f.src=src;f.title=v.getAttribute('aria-label')||'Video';f.allow='autoplay; fullscreen; picture-in-picture; accelerometer; gyroscope; xr-spatial-tracking';f.setAttribute('allowfullscreen','');v.innerHTML='';v.appendChild(f)});
 /* routing */
 var V=['project','lab','about','resume'],T={project:'Project',lab:'Lab',about:'About Me',resume:'Resume'};
 function route(){var h=(location.hash||'#project').slice(1);if(h==='concept')h='lab';if(V.indexOf(h)<0)h='project';
@@ -197,23 +211,15 @@ function route(){var h=(location.hash||'#project').slice(1);if(h==='concept')h='
 addEventListener('hashchange',route);route();
 </script>
 <script>
-/* Password-protected projects: each case study is AES-256-GCM encrypted (PBKDF2-SHA256) and only decrypted in the browser with the right password. */
+/* Project case studies: HTML for each project, built in from case-studies/NN.html by build.py */
 (function(){
-var VAULT=/*VAULT*/{}/*END*/;
-var gate=document.getElementById('gate'),pw=document.getElementById('gpw'),err=document.getElementById('gerr'),cs=document.getElementById('case'),ci=document.getElementById('ci'),cur=null;
-function b64(x){var b=atob(x),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
-async function open(id,pass){var v=VAULT[id];if(!v)throw 0;
- var km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
- var k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(v.s),iterations:v.i,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
- var pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(v.n)},k,b64(v.c));return new TextDecoder().decode(pt)}
-function show(o){gate.classList.toggle('on',o);if(o){err.textContent='';pw.value='';setTimeout(function(){pw.focus()},30)}}
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-lock]');if(!a)return;e.preventDefault();cur=a.getAttribute('data-lock');show(true)});
-document.getElementById('gx').onclick=function(){show(false)};
-gate.addEventListener('click',function(e){if(e.target===gate)show(false)});
-document.getElementById('cx').onclick=function(){cs.classList.remove('on');ci.innerHTML='';document.body.style.overflow=''};
-gate.querySelector('form').addEventListener('submit',async function(e){e.preventDefault();if(!window.crypto||!crypto.subtle){err.textContent='Needs a secure (https) page.';return}
- try{var h=await open(cur,pw.value);ci.innerHTML=h;show(false);cs.classList.add('on');cs.scrollTop=0;document.body.style.overflow='hidden'}
- catch(x){err.textContent='Wrong password.';gate.classList.add('bad');setTimeout(function(){gate.classList.remove('bad')},350);pw.select()}});
+var CASES=/*CASES*/{}/*END*/;
+var STORIES=/*STORIES*/{}/*END*/;
+var cs=document.getElementById('case'),ci=document.getElementById('ci');
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-case]');if(!a)return;e.preventDefault();var h=CASES[a.getAttribute('data-case')];if(!h)return;
+ ci.innerHTML=h;cs.classList.remove('tldr');cs.classList.add('on');cs.scrollTop=0;document.body.style.overflow='hidden'});
+window.openStory=function(k){var h=STORIES[k];if(!h)return;ci.innerHTML=h;cs.classList.remove('tldr');cs.classList.add('on');cs.scrollTop=0;document.body.style.overflow='hidden'};
+document.getElementById('cx').onclick=function(){cs.classList.remove('on','tldr');ci.innerHTML='';document.body.style.overflow=''};
 })();
 </script>
 </body>
