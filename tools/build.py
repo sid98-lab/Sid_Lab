@@ -14,10 +14,12 @@ src=open(os.path.join(D,'portfolio.src.html'),encoding='utf-8').read()
 data=json.dumps(cases,ensure_ascii=False).replace('</','<\\/')
 out=re.sub(r'/\*CASES\*/.*?/\*END\*/',lambda m:'/*CASES*/'+data+'/*END*/',src,count=1,flags=re.S)
 # stories: every stories/<key>.html becomes STORIES[key]
-sd=os.path.join(D,'stories');stories={}
-if os.path.isdir(sd):
-    for f in sorted(os.listdir(sd)):
-        if f.endswith('.html'):stories[f[:-5]]=open(os.path.join(sd,f),encoding='utf-8').read()
+stories={}
+for sub in ('stories','docs'):
+    sd=os.path.join(D,sub)
+    if os.path.isdir(sd):
+        for f in sorted(os.listdir(sd)):
+            if f.endswith('.html'):stories[f[:-5]]=open(os.path.join(sd,f),encoding='utf-8').read()
 sdata=json.dumps(stories,ensure_ascii=False).replace('</','<\\/')
 out=re.sub(r'/\*STORIES\*/.*?/\*END\*/',lambda m:'/*STORIES*/'+sdata+'/*END*/',out,count=1,flags=re.S)
 open(os.path.join(D,'..','index.html'),'w',encoding='utf-8').write(out);print('ok')

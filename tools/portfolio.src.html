@@ -96,7 +96,49 @@ nav a.on::after,.tabs button.on::after{transform:scaleX(1)}
 #case h3{font-weight:600;font-size:17px;margin:36px 0 8px}
 #case p{color:#333;max-width:64ch;margin:0 0 12px}
 #case .sub{color:var(--dim);margin:0 0 30px}
-footer{padding:26px 46px;border-top:1px solid var(--line);font-size:13px;color:#888;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+/* home */
+.hero{min-height:calc(100vh - 70px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;padding:40px 0 120px}
+.hero h1{font-weight:400;font-size:clamp(26px,3.4vw,44px);line-height:1.28;letter-spacing:-.012em;max-width:24ch;margin:0}
+.hero .art{width:200px;margin-top:56px}
+.hero .ln{stroke:#246888;stroke-width:1.2;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 2.4s .3s ease forwards}
+.hero .dot{fill:#246888;opacity:0;animation:fade .6s 2.4s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes fade{to{opacity:1}}
+.scroll-cue{position:absolute;bottom:34px;left:50%;width:22px;height:34px;margin-left:-11px;border:1.3px solid #999;border-radius:12px}
+.scroll-cue span{position:absolute;left:50%;top:7px;width:2px;height:7px;margin-left:-1px;background:#666;border-radius:1px;animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+.sec{font-weight:700;font-size:clamp(32px,4vw,48px);letter-spacing:-.02em;line-height:1.1;max-width:920px;margin:0 auto 48px;padding-top:40px}
+.pjs{max-width:920px;margin:0 auto}
+.pj{display:block;margin:0 0 96px;cursor:pointer}
+.pj .img{aspect-ratio:16/9;transition:opacity .3s}
+.pj .img img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .45s ease}
+.pj:hover .img img,.pj:focus-visible .img img{filter:grayscale(0)}
+.pj-t{margin:20px 0 0}
+.pj-h{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.pj h3{font-size:clamp(20px,2.2vw,26px);font-weight:500;margin:0;letter-spacing:-.005em}
+.pj h3 span{color:var(--dim);font-weight:400}
+.pj-h .meta{margin:0;white-space:nowrap}
+.pj-d{color:#444;margin:8px 0 0;max-width:72ch;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.docsec{border-top:1px solid var(--line);padding:40px 0 30px;margin-top:20px}
+.sec-d{max-width:920px;margin:-30px auto 48px;color:#444}
+.books{max-width:920px;margin:0 auto;display:flex;justify-content:flex-start;flex-wrap:wrap;gap:40px 46px}
+.book{background:none;border:0;padding:0;cursor:pointer;width:140px;text-align:center;font:inherit;color:inherit}
+.book .cv{position:relative;display:flex;flex-direction:column;justify-content:space-between;width:140px;height:196px;padding:20px 14px 16px 22px;text-align:left;color:#e9eef9;background:linear-gradient(90deg,#0b1830 0,#0b1830 7px,#16294b 7px,#122241 100%);border-radius:2px 5px 5px 2px;box-shadow:inset 3px 0 6px rgba(0,0,0,.45),0 1px 0 #0a1428,4px 6px 14px rgba(0,0,0,.18);transition:transform .3s ease,box-shadow .3s ease}
+.book .cv::after{content:'';position:absolute;top:0;bottom:0;left:7px;width:1px;background:rgba(255,255,255,.12)}
+.book:hover .cv{transform:translateY(-6px) rotate(-1.2deg);box-shadow:inset 3px 0 6px rgba(0,0,0,.45),6px 12px 22px rgba(0,0,0,.22)}
+.book .ab{font-size:11px;letter-spacing:.14em;color:#7f9cc9}
+.book .bt{font-size:16px;line-height:1.25;font-weight:500}
+.book .bs{font-size:11px;color:#9fb0cf;border-top:1px solid rgba(255,255,255,.18);padding-top:8px}
+.book .bl{display:block;margin-top:14px;font-size:13px;color:#555}
+footer{display:block;padding:0 0 30px;margin-top:80px}
+.dither{height:170px;background:url(thumbs/footer-dither.png) repeat-x bottom center/auto 170px;image-rendering:pixelated;margin-bottom:44px}
+.ft{display:flex;flex-direction:column;align-items:center;gap:10px}
+.ft-h{margin:0;font-size:13px;color:#888}
+.ft p a{font-size:18px;color:#111;margin:0 16px;border-bottom:1px solid #111;padding-bottom:2px}
+.ft p a:hover{border-color:transparent}
+.cr{margin:36px 0 0;text-align:center;font-size:12.5px;color:#999}
+@media(prefers-reduced-motion:reduce){.hero .ln{animation:none;stroke-dashoffset:0}.hero .dot{animation:none;opacity:1}.scroll-cue span{animation:none;opacity:1}}
+@media(max-width:620px){.hero{min-height:calc(100vh - 60px)}.pj{margin-bottom:80px}.books{gap:30px 22px}.book,.book .cv{width:132px}.book .cv{height:184px}footer{padding:0 0 26px}.dither{height:120px;background-size:auto 120px}.pj-h{flex-direction:column;gap:4px}}
+
 @media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:620px){header{padding:20px 20px 0}main{padding:0 20px 60px}.grid{grid-template-columns:1fr;gap:26px}nav{gap:16px}nav a{font-size:14px}.logo{width:52px}.tabs{padding:36px 0 34px}.row{grid-template-columns:1fr}#case{padding:80px 20px 50px}#case .cx{right:20px}footer{padding:22px 20px}}
 </style>
@@ -104,10 +146,23 @@ footer{padding:26px 46px;border-top:1px solid var(--line);font-size:13px;color:#
 <body>
 <header>
   <a href="#project" aria-label="Home"><svg class="logo" viewBox="0 0 51 29" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22.2607 2H2V13.377H20.5859V28.5049H18.5859V15.377H0V0H22.2607V2ZM48.4209 15.1309H29.834V26.4482H50.1045V28.4482H27.834V13.1309H46.4209V0.00488281H48.4209V15.1309Z" fill="#246888"/></svg></a>
-  <nav><a href="#project" data-v="project">Project</a><a href="#lab" data-v="lab">Lab</a><a href="#about" data-v="about">About Me</a><a href="#resume" data-v="resume">Resume</a></nav>
+  <nav><a href="#work" data-v="project">Work</a><a href="#lab" data-v="lab">Lab</a><a href="#about" data-v="about">About Me</a><a href="#resume" data-v="resume">Resume</a></nav>
 </header>
 <main>
-  <section class="view" id="v-project"><div class="grid top" id="projects"></div></section>
+  <section class="view" id="v-project">
+    <div class="hero">
+      <h1>I'm Sibi Siddharth, an architect turned experience designer. I now design medical device products and the HMIs that surgeons rely on.</h1>
+      <svg class="art" viewBox="0 0 220 90" fill="none" aria-hidden="true"><path class="ln" d="M10 82V40a26 26 0 0 1 52 0v42"/><path class="ln" d="M62 82h50"/><rect class="ln" x="112" y="26" width="98" height="56" rx="3"/><path class="ln" d="M128 46h40M128 58h66M128 70h28"/><circle class="dot" cx="196" cy="40" r="3"/></svg>
+      <a class="scroll-cue" href="#work-list" aria-label="Scroll to work"><span></span></a>
+    </div>
+    <h2 class="sec" id="work-list">Work</h2>
+    <div class="pjs" id="projects"></div>
+    <div class="docsec">
+      <h2 class="sec">Design Documentation</h2>
+      <p class="sec-d">Usability documents for Ortho Rev, written to IEC 62366-1, the standard for usability engineering of medical devices.</p>
+      <div class="books" id="docs"></div>
+    </div>
+  </section>
   <section class="view" id="v-lab"><div class="tabs" id="tabs"></div><p class="intro" id="intro" hidden></p><div class="grid" id="concepts"></div></section>
   <section class="view" id="v-about"><div class="doc">
     <h1>HMI and UI/UX designer for medical devices.</h1>
@@ -129,7 +184,11 @@ footer{padding:26px 46px;border-top:1px solid var(--line);font-size:13px;color:#
     <div class="row"><div class="k">Profile</div><div><p><a class="u" href="https://www.linkedin.com/in/sibisiddharth21" target="_blank" rel="noopener">LinkedIn</a></p></div></div>
   </div></section>
 </main>
-<footer><span>Sibi Siddharth</span><span>HMI / UI·UX Designer</span></footer>
+<footer>
+  <div class="dither" aria-hidden="true"></div>
+  <div class="ft"><p class="ft-h">Contact</p><p><a href="https://www.linkedin.com/in/sibisiddharth21" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/sid98-lab" target="_blank" rel="noopener">GitHub</a></p></div>
+  <p class="cr">© <span id="yr">2026</span> Sibi Siddharth. All rights reserved.</p>
+</footer>
 
 <div id="lb" role="dialog" aria-modal="true"><div class="big" id="lbimg"></div><p class="t" id="lbt"></p><div class="dots" id="lbd"></div></div>
 <div id="case"><button class="cx" id="cx">Close</button><div class="ci" id="ci"></div></div>
@@ -138,11 +197,17 @@ footer{padding:26px 46px;border-top:1px solid var(--line);font-size:13px;color:#
 /* ---------- EDIT HERE ---------- */
 /* img: path or URL of an image (optional). Leave '' for a plain tile. */
 var PROJECTS=[
- {id:'01',t:'Ortho Rev Design System',c:'Design System',y:'',img:''},
- {id:'02',t:'Ortho Rev Intra-op \u2013 Revision GUI',c:'Surgical HMI',y:'',img:''},
- {id:'03',t:'Ortho Rev Management Tool',c:'Product Design',y:'',img:''},
- {id:'04',t:'Quantino X',c:'GUI Revamp',y:'',img:''},
- {id:'05',t:'Health Dashboard \u2013 EHR & Mobile App',c:'Healthcare UX',y:'',img:''}
+ {id:'02',y:'2025 \u2013 2026',t:'Ortho Rev',c:'Intra-operative Module',img:'thumbs/ortho-rev-intraop.png',d:'The surgeon-facing GUI for robotic-assisted knee revision surgery: registration, planning and cutting, designed to be read at a glance from two metres away in the operating room.'},
+ {id:'01',y:'2025 \u2013 2026',t:'Ortho Rev',c:'Design System',img:'thumbs/ortho-rev-ds.png',d:'A token-based design system for an orthopaedic product line, with two type scales for two viewing distances, semantic colour kept free of branding, and 29 documented components.'},
+ {id:'04',y:'2025 \u2013 2026',t:'Quantino X',c:'GUI Revamp',img:'thumbs/quantino-x.png',d:'A redesign of the Quantino X interface, bringing a clearer visual hierarchy and a consistent component language to an existing medical product.'},
+ {id:'05',y:'2025 \u2013 2026',t:'Health Dashboard',c:'EHR & Mobile App',img:'thumbs/health-dashboard.png',d:'An electronic health record dashboard for clinicians, paired with a mobile app that keeps patient information within reach.'}
+];
+/* Design documentation (IEC 62366). Each opens docs/<key>.html */
+var DOCS=[
+ {k:'doc-urd',t:'User Requirements',s:'Ortho Rev',n:'URD'},
+ {k:'doc-needs',t:'User Needs',s:'Ortho Rev',n:'UN'},
+ {k:'doc-validation',t:'Validation Protocol',s:'Ortho Rev',n:'VP'},
+ {k:'doc-ifu',t:'Instructions for Use',s:'Ortho Rev',n:'IFU'}
 ];
 /* Lab tabs, in order. code = prefix used in the serial number. */
 var TABS=['AI Build','Micro Interaction','Case Study','Storytelling','Poster','Photography'];
@@ -170,7 +235,9 @@ function tile(img){var f='';if(img){var k=img.replace(/^.*\//,'').replace(/\.jpg
 /* a readable story gets a typographic tile instead of an empty image */
 function storyTile(c){return '<div class="img st-tile"><span>'+c.t.replace(/^Omnarchy \/ /,'')+'</span><em>'+(c.c==='VR Comics'?'View the project':'Read the story')+' \u2192</em></div>'}
 /* projects */
-$('projects').innerHTML=PROJECTS.map(function(p,i){return '<a class="card" href="#project" data-case="'+p.id+'">'+tile(p.img)+cap(p.t,p.c)+meta('P',i+1,p.y)+'</a>'}).join('');
+$('projects').innerHTML=PROJECTS.map(function(p,i){return '<a class="pj" href="#work" data-case="'+p.id+'" aria-label="'+p.t+' '+p.c+'">'+tile(p.img)+'<div class="pj-t"><div class="pj-h"><h3>'+p.t+' <span>: '+p.c+'</span></h3><p class="meta">P - '+pad(i+1)+' <i>/</i> <em>'+p.y+'</em></p></div><p class="pj-d">'+p.d+'</p></div></a>'}).join('');
+$('docs').innerHTML=DOCS.map(function(d){return '<button class="book" data-doc="'+d.k+'" aria-label="'+d.s+' '+d.t+'"><span class="cv"><span class="ab">'+d.n+'</span><span class="bt">'+d.t+'</span><span class="bs">'+d.s+'</span></span><span class="bl">'+d.t+'</span></button>'}).join('');
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-doc]');if(b&&window.openStory){e.preventDefault();openStory(b.getAttribute('data-doc'))}});
 /* concepts */
 var cur=TABS[0];
 function drawC(){var h;
@@ -203,12 +270,14 @@ document.addEventListener('click',function(e){var v=e.target.closest&&e.target.c
  var src=v.getAttribute('data-yt')?'https://www.youtube.com/embed/'+v.getAttribute('data-yt')+'?autoplay=1&rel=0&playsinline=1':'https://player.vimeo.com/video/'+v.getAttribute('data-vimeo')+'?autoplay=1';
  var f=document.createElement('iframe');f.src=src;f.title=v.getAttribute('aria-label')||'Video';f.allow='autoplay; fullscreen; picture-in-picture; accelerometer; gyroscope; xr-spatial-tracking';f.setAttribute('allowfullscreen','');v.innerHTML='';v.appendChild(f)});
 /* routing */
-var V=['project','lab','about','resume'],T={project:'Project',lab:'Lab',about:'About Me',resume:'Resume'};
-function route(){var h=(location.hash||'#project').slice(1);if(h==='concept')h='lab';if(V.indexOf(h)<0)h='project';
+var V=['project','lab','about','resume'],T={project:'Work',lab:'Lab',about:'About Me',resume:'Resume'};
+function route(){var h=(location.hash||'#project').slice(1),jump=false;if(h==='work')h='project';if(h==='concept')h='lab';if(V.indexOf(h)<0)h='project';
  V.forEach(function(v){$('v-'+v).classList.toggle('on',v===h)});
  document.querySelectorAll('nav a').forEach(function(a){a.classList.toggle('on',a.getAttribute('data-v')===h)});
  document.title=T[h]+' — Sibi Siddharth';window.scrollTo(0,0)}
 addEventListener('hashchange',route);route();
+$('yr').textContent=new Date().getFullYear();
+document.querySelector('.scroll-cue').addEventListener('click',function(e){e.preventDefault();$('work-list').scrollIntoView({behavior:'smooth'})});
 </script>
 <script>
 /* Project case studies: HTML for each project, built in from case-studies/NN.html by build.py */
