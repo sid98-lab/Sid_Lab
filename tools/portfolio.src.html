@@ -97,12 +97,12 @@ nav a.on::after,.tabs button.on::after{transform:scaleX(1)}
 #case p{color:#333;max-width:64ch;margin:0 0 12px}
 #case .sub{color:var(--dim);margin:0 0 30px}
 /* home */
-.hero{min-height:calc(100vh - 70px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;padding:40px 0 120px}
-.hero h1{font-weight:400;font-size:clamp(26px,3.4vw,44px);line-height:1.28;letter-spacing:-.012em;max-width:24ch;margin:0}
-.hero .art{width:200px;margin-top:56px}
-.hero .ln{stroke:#246888;stroke-width:1.2;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 2.4s .3s ease forwards}
-.hero .dot{fill:#246888;opacity:0;animation:fade .6s 2.4s forwards}
-@keyframes draw{to{stroke-dashoffset:0}}@keyframes fade{to{opacity:1}}
+.hero{min-height:calc(100vh - 70px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;position:relative;max-width:920px;margin:0 auto;padding:40px 0 120px}
+.hero h1{font-weight:500;font-size:clamp(36px,5vw,60px);line-height:1.08;letter-spacing:-.025em;margin:0}
+.hero .intro{text-align:left;font-size:15px;line-height:1.6;color:#8a8a8a;max-width:620px;margin:26px 0 0}
+.hero .intro a{color:var(--fg);font-weight:600}
+.hero .intro a:hover{text-decoration:underline}
+.hero canvas{display:block;width:144px;height:108px;margin-top:56px;image-rendering:pixelated}
 .scroll-cue{position:absolute;bottom:34px;left:50%;width:22px;height:34px;margin-left:-11px;border:1.3px solid #999;border-radius:12px}
 .scroll-cue span{position:absolute;left:50%;top:7px;width:2px;height:7px;margin-left:-1px;background:#666;border-radius:1px;animation:cue 1.8s ease-in-out infinite}
 @keyframes cue{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
@@ -136,8 +136,8 @@ footer{display:block;padding:0 0 30px;margin-top:80px}
 .ft p a{font-size:18px;color:#111;margin:0 16px;border-bottom:1px solid #111;padding-bottom:2px}
 .ft p a:hover{border-color:transparent}
 .cr{margin:36px 0 0;text-align:center;font-size:12.5px;color:#999}
-@media(prefers-reduced-motion:reduce){.hero .ln{animation:none;stroke-dashoffset:0}.hero .dot{animation:none;opacity:1}.scroll-cue span{animation:none;opacity:1}}
-@media(max-width:620px){.hero{min-height:calc(100vh - 60px)}.pj{margin-bottom:80px}.books{gap:30px 22px}.book,.book .cv{width:132px}.book .cv{height:184px}footer{padding:0 0 26px}.dither{height:120px;background-size:auto 120px}.pj-h{flex-direction:column;gap:4px}}
+@media(prefers-reduced-motion:reduce){.scroll-cue span{animation:none;opacity:1}}
+@media(max-width:620px){.hero{min-height:calc(100vh - 60px)}.hero h1 br{display:none}.pj{margin-bottom:80px}.books{gap:30px 22px}.book,.book .cv{width:132px}.book .cv{height:184px}footer{padding:0 0 26px}.dither{height:120px;background-size:auto 120px}.pj-h{flex-direction:column;gap:4px}}
 
 @media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:620px){header{padding:20px 20px 0}main{padding:0 20px 60px}.grid{grid-template-columns:1fr;gap:26px}nav{gap:16px}nav a{font-size:14px}.logo{width:52px}.tabs{padding:36px 0 34px}.row{grid-template-columns:1fr}#case{padding:80px 20px 50px}#case .cx{right:20px}footer{padding:22px 20px}}
@@ -151,8 +151,9 @@ footer{display:block;padding:0 0 30px;margin-top:80px}
 <main>
   <section class="view" id="v-project">
     <div class="hero">
-      <h1>I'm Sibi Siddharth, an architect turned experience designer. I now design medical device products and the HMIs that surgeons rely on.</h1>
-      <svg class="art" viewBox="0 0 220 90" fill="none" aria-hidden="true"><path class="ln" d="M10 82V40a26 26 0 0 1 52 0v42"/><path class="ln" d="M62 82h50"/><rect class="ln" x="112" y="26" width="98" height="56" rx="3"/><path class="ln" d="M128 46h40M128 58h66M128 70h28"/><circle class="dot" cx="196" cy="40" r="3"/></svg>
+      <h1>I'm an architect turned<br>experience designer, building<br>medical device HMIs.</h1>
+      <p class="intro">HMI designer on Ortho Rev, a robotic-assisted knee revision system. Based in India, I bring an architect's sense of space and hierarchy to interfaces surgeons read at a glance. Say hi on <a href="https://www.linkedin.com/in/sibisiddharth21">LinkedIn</a> or <a href="https://github.com/sid98-lab">GitHub</a>.</p>
+      <canvas id="dith" width="72" height="54" aria-hidden="true"></canvas>
       <a class="scroll-cue" href="#work-list" aria-label="Scroll to work"><span></span></a>
     </div>
     <h2 class="sec" id="work-list">Work</h2>
@@ -290,6 +291,18 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 window.openStory=function(k){var h=STORIES[k];if(!h)return;ci.innerHTML=h;cs.classList.remove('tldr');cs.classList.add('on');cs.scrollTop=0;document.body.style.overflow='hidden'};
 document.getElementById('cx').onclick=function(){cs.classList.remove('on','tldr');ci.innerHTML='';document.body.style.overflow=''};
 })();
+
+(function(){var c=document.getElementById('dith');if(!c)return;var x=c.getContext('2d'),W=c.width,H=c.height,im=x.createImageData(W,H),d=im.data;
+var B=[0,32,8,40,2,34,10,42,48,16,56,24,50,18,58,26,12,44,4,36,14,46,6,38,60,28,52,20,62,30,54,22,3,35,11,43,1,33,9,41,51,19,59,27,49,17,57,25,15,47,7,39,13,45,5,37,63,31,55,23,61,29,53,21];
+var R=21,cx=W/2,cy=24,P=9000,still=matchMedia('(prefers-reduced-motion: reduce)').matches,on=true,t0=performance.now();
+function frame(now){var a=((now-t0)%P)/P*Math.PI*2,lx=Math.cos(a)*.8,lz=Math.sin(a)*.8+.35,ly=-.45,ll=Math.hypot(lx,ly,lz);lx/=ll;ly/=ll;lz/=ll;
+for(var j=0;j<H;j++)for(var i=0;i<W;i++){var k=(j*W+i)*4,v=0,dx=(i+.5-cx)/R,dy=(j+.5-cy)/R,r2=dx*dx+dy*dy;
+if(r2<1){var dz=Math.sqrt(1-r2),l=Math.max(0,dx*lx+dy*ly+dz*lz),lon=Math.atan2(dx,dz)+a,band=.5+.5*Math.sin(dy*9+Math.sin(lon*2)*.8);v=.06+l*(.8+.2*band)}
+else{var gx=(i+.5-cx+lx*7)/(R*1.5),gy=(j+.5-cy-R-4)/(R*.22),g=gx*gx+gy*gy;if(g<1)v=.35*(1-g)}
+var on1=v*64>B[(j&7)*8+(i&7)];d[k]=d[k+1]=d[k+2]=17;d[k+3]=on1?255:0}
+x.putImageData(im,0,0)}
+function loop(n){if(on)frame(n);requestAnimationFrame(loop)}
+if(still){frame(t0+P*.15)}else{if('IntersectionObserver'in window)new IntersectionObserver(function(e){on=e[0].isIntersecting}).observe(c);requestAnimationFrame(loop)}})();
 </script>
 </body>
 </html>
