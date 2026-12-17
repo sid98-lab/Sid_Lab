@@ -1,88 +1,54 @@
-<style>
-#case .ci:has(.st){max-width:680px}
-.st{padding:10px 0 40px}
-#case .st .k{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#8d8d8d;margin:0 0 16px}
-#case .st h2{font-size:clamp(34px,5vw,56px);font-weight:500;line-height:1.08;letter-spacing:-.015em;margin:0 0 10px}
-#case .st .sub{font-size:18px;color:#777;margin:0 0 8px}
-#case .st .meta{font-size:13px;color:#999;margin:0 0 56px;padding-bottom:28px;border-bottom:1px solid #e6e6e6}
-#case .st p{font-size:19px;line-height:1.78;color:#1d1d1d;margin:0 0 22px;max-width:none}
-#case .st h3{font-size:22px;font-weight:500;margin:64px 0 26px;text-align:center;letter-spacing:.01em}
-#case .st h4{font-size:15px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#777;margin:52px 0 20px}
-#case .st h4 span{color:#bbb;margin-right:10px;font-weight:400}
-#case .st .end{text-align:center;color:#999;font-size:14px;letter-spacing:.2em;margin:56px 0 0}
-#case .st .note{font-style:italic}
-#case .st .end a{color:#111;border-bottom:1px solid #111;padding-bottom:2px}
-#case .st .vid{display:flex;align-items:center;gap:22px;background:#0b0b0b;color:#fff;padding:28px 30px;margin:36px 0 40px;text-decoration:none;border:0}
-#case .st .vid:hover{background:#000}
-#case .st .vid i{flex:none;width:64px;height:64px;border-radius:50%;border:1.5px solid #fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:20px;padding-left:4px}
-#case .st .vid b{display:block;font-size:20px;font-weight:500;margin-bottom:4px}
-#case .st .vid span{font-size:14px;color:#aaa;line-height:1.5}
-#case .st figure{margin:34px 0}
-#case .st figure img{display:block;width:100%;height:auto}
-#case .st figcaption{font-size:13px;color:#8d8d8d;margin-top:10px;line-height:1.5}
-#case .st .pages figure{margin:0 0 18px}
-#case .st .cover{max-width:420px;margin:34px auto}
-@media(max-width:620px){#case .st p{font-size:17px;line-height:1.72}}
-#case .st .zones{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 22px}
-#case .st .zones div{border:1px solid #e3e3e3;padding:14px 16px;font-size:15px;line-height:1.5;color:#333}
-#case .st .zones b{display:block;margin-bottom:4px}
-#case .st .zones i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
-@media(max-width:620px){#case .st .zones{grid-template-columns:1fr}}
-#case .st ul.kit{list-style:none;padding:0;margin:0 0 22px;display:flex;flex-wrap:wrap;gap:8px}
-#case .st ul.kit li{border:1px solid #d6d6d6;padding:5px 12px;font-size:14px;color:#333}
-
-#case .st .draft{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#b05a2a;border:1px solid #e0b9a2;padding:3px 10px;margin:0 0 18px}
-#case .st .ph{border:1px dashed #c9c9c9;background:#fafafa;color:#8d8d8d;font-size:14px;line-height:1.5;text-align:center;padding:48px 24px;margin:34px 0}
-#case .st .ph b{display:block;color:#555;font-weight:600;margin-bottom:4px}
-#case .st .gifs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:34px 0 8px}
-#case .st .gifs figure{margin:0;background:#f4f4f4;text-align:center}
-#case .st .gifs img{width:100%;height:auto;image-rendering:pixelated}
-#case .st .gifs figcaption{padding:0 0 12px;margin:0}
-#case .st table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5;margin:0 0 22px}
-#case .st th,#case .st td{text-align:left;padding:12px 14px 12px 0;border-bottom:1px solid #e6e6e6;vertical-align:top}
-#case .st th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8d8d8d;font-weight:500}
-#case .st ol.flow{list-style:none;padding:0;margin:0 0 22px;display:flex;flex-wrap:wrap;gap:8px;counter-reset:f}
-#case .st ol.flow li{counter-increment:f;border:1px solid #d6d6d6;padding:6px 12px;font-size:14px}
-#case .st ol.flow li::before{content:counter(f,decimal-leading-zero) "  ";color:#aaa}
-#case .st ul.pts{padding-left:20px;margin:0 0 22px}
-#case .st ul.pts li{font-size:18px;line-height:1.7;margin:0 0 8px}
-@media(max-width:620px){#case .st .gifs{grid-template-columns:1fr 1fr}#case .st ul.pts li{font-size:16px}}
-</style>
-<article class="st">
+<article class="cs">
 <p class="draft">Draft</p>
-<p class="k">AI Build · Mobile App</p>
-<h2>The Dot</h2>
-<p class="sub">A black dot that grows while you doom scroll</p>
-<p class="meta">Android app · Designed in Figma, built with Claude · v1.0, ready for a Google Play closed test · 2026</p>
-<figure><img src="thumbs/dot-feature.png" alt="The Dot: a trail of growing dots ending in a black shape that covers the corner of the screen"><figcaption>Swipe. Watch it grow.</figcaption></figure>
-<p>The Dot is a tiny black dot that sits on top of the apps you lose time in. Every few swipes it grows. Keep scrolling and it covers the whole screen. Leave the app and it's gone.</p>
-<p>It started as idea #42 in N1, the notebook where I sketch the ideas that come to me as I fall asleep.</p>
+<h2 class="cs-t">The Dot: making doom scrolling visible</h2>
+<div class="media cs-hero fill"><img src="thumbs/dot-feature.png" alt="The Dot: a trail of growing dots ending in a black shape that covers the corner of the screen"></div>
+<div class="meta4">
+  <div><b>Role</b>Concept, UI and testing</div>
+  <div><b>Timeline</b>Dec 2026</div>
+  <div><b>Team</b>Sibi Siddharth<br>Claude (code)</div>
+  <div><b>Tools</b>Figma<br>Android Studio<br>Kotlin<br>Claude</div>
+</div>
 
-<h4><span>01</span>The problem</h4>
-<p>Feeds are designed to have no stopping point. There's no last page and no natural pause, so the only signal that time has passed is the clock, and the clock is easy to ignore. Screen-time limits try to fix this with timers and warnings, but a pop-up that interrupts you gets dismissed by reflex.</p>
-<p>I didn't want to block anything. I wanted the scrolling itself to become visible, so the decision to stop stays with the person scrolling.</p>
+<section class="cs-sec">
+  <h3>Overview</h3>
+  <p>The Dot is a tiny black dot that sits on top of the apps you lose time in. Every few swipes it grows. Keep scrolling and it covers the whole screen. Leave the app and it's gone. It started as idea #42 in N1, the notebook where I sketch the ideas that come to me as I fall asleep.</p>
+</section>
 
-<h4><span>02</span>The interaction</h4>
-<ul class="pts">
-<li>Open a watched app and a 12dp dot appears near the bottom-right corner, close to the thumb.</li>
-<li>It grows one step every few swipes. After 12 steps the screen is black. Each step is bigger than the last, so it creeps at first and then takes over.</li>
-<li>Drag it anywhere. It leaves a grey ghost trail and bounces when you drop it. That's the "Drop" in the file name, Dot &amp; Drop.</li>
-<li>Leave the app and the dot resets, so the next visit starts small.</li>
-</ul>
-<div class="ph"><b>Figma screens: Dot &amp; Drop</b>Cover and the four screens: the dot at rest, growing, dragging with the ghost trail, and the black screen.</div>
+<section class="cs-sec">
+  <h3>The problem</h3>
+  <p>Feeds have no stopping point, so the only sign that time has passed is the clock, and the clock is easy to ignore. Screen-time limits interrupt with timers and pop-ups, which get dismissed by reflex. I didn't want to block anything. I wanted the scrolling itself to become visible.</p>
+  <div class="media"><span>Illustration · An endless feed with no stopping point</span></div>
+</section>
 
-<h4><span>03</span>Decisions</h4>
-<p><b>No timer.</b> The first build also counted minutes. After using it, I removed the timer. Time passes even when you're watching one video, but every swipe is a choice to keep going. Growth now comes only from swipes, and the dot itself is the signal to close the app.</p>
-<p><b>One setting.</b> People scroll at different speeds, so the app has a single control: grow every 1, 2, 4 or 8 swipes. That means a black screen after 12, 24, 48 or 96 swipes. There are no other limits, schedules or notifications.</p>
-<p><b>Tested on real feeds.</b> I tested on YouTube and Reddit on my own phone. On YouTube the dot didn't grow at first, because the app doesn't report its scrolling the way other feeds do. The fix was to listen for the swipe gestures themselves, which made growth consistent across apps.</p>
+<section class="cs-sec">
+  <h3>The interaction</h3>
+  <ul class="pts">
+    <li>A 12dp dot appears near the bottom-right corner, close to the thumb.</li>
+    <li>It grows one step every few swipes. After 12 steps the screen is black.</li>
+    <li>Drag it anywhere: it leaves a ghost trail and bounces when you drop it.</li>
+    <li>Leave the app and it resets, so the next visit starts small.</li>
+  </ul>
+  <div class="media"><span>Figma screens · Dot &amp; Drop: at rest, growing, dragging, black screen</span></div>
+</section>
 
-<h4><span>04</span>Privacy and publishing</h4>
-<p>The Dot uses Android's Accessibility Service only to know which app is open, when it scrolls, and to draw the dot on top. It doesn't read what's on screen, has no internet access, and nothing leaves the phone. Before it asks for that permission, a disclosure screen explains exactly this, with Agree and No thanks.</p>
-<p>Version 1.0 targets Android 16, as Google Play requires, and comes with a privacy policy, a store icon and a feature graphic.</p>
-<figure class="cover" style="max-width:180px"><img src="thumbs/dot-icon.png" alt="The Dot app icon: a black dot on light grey"><figcaption>App icon</figcaption></figure>
+<section class="cs-sec">
+  <h3>Decisions</h3>
+  <p><b>No timer.</b> Time passes even when you watch one video, but every swipe is a choice to keep going. Growth comes only from swipes, so the dot itself is the signal to close the app.</p>
+  <p><b>One setting.</b> Grow every 1, 2, 4 or 8 swipes. No limits, schedules or notifications.</p>
+  <p><b>Tested on real feeds.</b> On YouTube the dot didn't grow at first, so the app now listens for the swipe gestures themselves.</p>
+  <div class="media"><span>Video · The dot growing on a real feed</span></div>
+</section>
 
-<h4><span>05</span>Designing with AI</h4>
-<p>I designed the concept and the screens in Figma, and Claude wrote the Kotlin. My part was everything a build can't decide for itself: the growth rule, cutting the timer, testing on a real phone, and deciding what the dot should never do.</p>
-<ul class="kit"><li>Figma</li><li>Android Studio</li><li>Kotlin</li><li>Claude</li></ul>
-<p class="end"><a href="https://github.com/sid98-lab/The_Dot" target="_blank" rel="noopener">VIEW THE CODE ON GITHUB →</a></p>
+<section class="cs-sec">
+  <h3>Privacy and publishing</h3>
+  <p>The Dot only knows which app is open and when it scrolls. It doesn't read the screen, has no internet access, and explains this on a disclosure screen before asking for permission. Version 1.0 targets Android 16 and is ready for a Google Play closed test.</p>
+  <div class="media"><img src="thumbs/dot-icon.png" alt="The Dot app icon: a black dot on light grey" style="width:160px;border-radius:32px"></div>
+</section>
+
+<section class="cs-sec">
+  <h3>Designing with AI</h3>
+  <p>I designed the concept and screens in Figma, and Claude wrote the Kotlin. My part was what a build can't decide for itself: the growth rule, cutting the timer, testing on a real phone, and deciding what the dot should never do.</p>
+</section>
+
+<p class="end"><a href="https://github.com/sid98-lab/The_Dot" target="_blank" rel="noopener">View the code on GitHub →</a></p>
 </article>

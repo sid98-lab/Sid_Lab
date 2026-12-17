@@ -79,26 +79,56 @@
 .ds-next .nx.soon:hover p,.ds-next .nx.soon:hover .k{color:var(--mute)}
 .ds-next .tag{position:absolute;right:28px;top:28px;font-size:12px;border:1px solid #bbb;padding:3px 10px;color:#777}
 @media(max-width:820px){.ds-sec{grid-template-columns:1fr;gap:6px;padding:36px 0}.ds-meta{grid-template-columns:1fr 1fr}.ds .sem{grid-template-columns:repeat(3,1fr)}.ds .pair,.ds .dist,.ds-next{grid-template-columns:1fr}.ds .nums{grid-template-columns:1fr 1fr}.ds-switch{top:auto;bottom:18px;right:20px}}
+
+/* template overrides */
+#case .ci:has(.ds){max-width:880px}
+.ds-hero{padding:0;border:0}
+.ds-sec{display:block;padding:0;border:0}
+.ds-sec .lab{display:none}
+#case .ds-sec h3{font-size:22px;font-weight:400;margin:0 0 14px}
+.ds .tl li,.ds ul.dots{color:#8a8a8a;font-size:16px;line-height:1.75}
+.ds .tl li::before{background:#bbb}
+.ds .chips span{background:#f0f0f0;border:0;border-radius:999px;color:#555}
+.ds .pair{gap:14px;margin:24px 0 18px}
+.ds .box{background:#f6f6f6;border:0;border-radius:18px;padding:22px 24px}
+#case .ds .box p{font-size:15px;margin:0}
+.ds .box b{color:#111;font-weight:500}
+.ds .quote{border-left:2px solid #d0d0d0;color:#555}
+.ds .fig .atom div{background:#fff;border:0;border-radius:14px}
+.ds .fig .nums{border:0}
+.ds .fig .nums div{border:0}
+.ds .fig .dist{margin:0;border-radius:12px}
+.ds .fig .lay{margin:0}
+.ds .fig .sem{margin-bottom:0}
+.ds .fig .shift{margin-top:0}
+.ds-next{gap:16px;padding:120px 0 10px}
+.ds-next .nx{background:#f0f0f0;border:0;border-radius:24px}
+.ds-next .nx.soon:hover{background:#f0f0f0}
 </style>
 
 <button class="ds-switch" data-tldr role="switch" aria-checked="false" aria-label="TL;DR: show key points only"><span>TL;DR</span><span class="trk"></span></button>
 
-<article class="ds">
+<article class="ds cs">
 
 <div class="ds-hero">
-  <p class="k">Case study · Design process</p>
-  <h2>Ortho Rev Design System</h2>
-  <p class="lead">A design system for robotic-assisted orthopaedic surgery software, built to be read at a glance by a surgeon two metres away.</p>
-
-  <div class="ds-meta">
+  <h2 class="cs-t">Building the Ortho Rev Design System</h2>
+  <div class="media cs-hero"><span>Ortho Rev</span></div>
+  <div class="meta4">
     <div><b>Role</b>UI/UX Designer</div>
-    <div><b>Duration</b>2 months</div>
+    <div><b>Timeline</b>2 months</div>
     <div><b>Team</b>Sibi Siddharth (UI/UX)<br>Preetom (UI/UX)<br>Hamza (Developer)</div>
-    <div><b>Focus</b>Design system · Medical device · Accessibility · Healthcare</div>
+    <div><b>Tools</b>Figma<br>Claude</div>
   </div>
 </div>
 
-<section class="ds-sec">
+<section class="ds-sec cs-sec">
+  <div>
+    <h3>Overview</h3>
+    <p>A design system for robotic-assisted orthopaedic surgery software, built to be read at a glance by a surgeon two metres away.</p>
+  </div>
+</section>
+
+<section class="ds-sec cs-sec">
   <div class="lab"><span>01</span>Context</div>
   <div>
     <h3>Understanding the product</h3>
@@ -118,10 +148,11 @@
       <li>One system for a whole orthopaedic product line: knee first, then hip, shoulder, trauma and minimally invasive surgery.</li>
       <li>My first medical device project, so I started with the organisation, not the UI.</li>
     </ul>
+    <div class="media"><span>Illustration · Ortho Rev product roadmap</span></div>
   </div>
 </section>
 
-<section class="ds-sec">
+<section class="ds-sec cs-sec">
   <div class="lab"><span>02</span>Research</div>
   <div>
     <h3>Stakeholder interviews</h3>
@@ -138,10 +169,11 @@
       <li>Ortho Rev becomes its own vertical, so it needs its own identity and room to scale.</li>
       <li>Global launch under EU MDR and FDA: every decision must survive regulatory review.</li>
     </ul>
+    <div class="media"><span>Illustration · Stakeholder map</span></div>
   </div>
 </section>
 
-<section class="ds-sec">
+<section class="ds-sec cs-sec">
   <div class="lab"><span>03</span>Research</div>
   <div>
     <h3>UI audit, competitors and moodboard</h3>
@@ -153,10 +185,11 @@
       <li>Audited every screen and merged look-alike components into single patterns.</li>
       <li>Moodboard of competitor surgical systems to see which patterns work on an OR display.</li>
     </ul>
+    <div class="media"><span>Image · UI audit and competitor moodboard</span></div>
   </div>
 </section>
 
-<section class="ds-sec">
+<section class="ds-sec cs-sec">
   <div class="lab"><span>04</span>Problem</div>
   <div>
     <h3>What was going wrong</h3>
@@ -172,10 +205,11 @@
       <li>Reviews were opinion-based because there were no shared principles.</li>
       <li>Design in India, development in Europe: hard to keep every component on spec.</li>
     </ul>
+    <div class="media"><span>Image · Screens before the system</span></div>
   </div>
 </section>
 
-<section class="ds-sec">
+<section class="ds-sec cs-sec">
   <div class="lab"><span>05</span>Goal</div>
   <div>
     <h3>Goal and hypothesis</h3>
@@ -196,22 +230,23 @@
       <li>Hypothesis: a shared token language plus written principles closes the India–Europe gap and ends taste-based reviews.</li>
       <li>Target: ready for the 2027 knee releases.</li>
     </ul>
+    <div class="media"><span>Illustration · How the system connects design and development</span></div>
   </div>
 </section>
 
-<section class="ds-sec">
+<section class="ds-sec cs-sec">
   <div class="lab"><span>06</span>Environment</div>
   <div>
     <h3>Designing for the operating room</h3>
     <div class="full">
       <p>The interface runs on a 1920 × 1080 monitor on the navigation cart, under surgical lighting of 100 to 1000 lux. Two people read it at very different distances: the Product Specialist operates it from about 0.7 m, while the surgeon glances at it from around 2 m with their attention on the patient.</p>
       <p>I worked from AAMI HE75, IEC 62366-1 and FDA human factors guidance. HE75 relates character height to viewing distance (height = distance ÷ 300), so text read from 2 m needs to be several times larger than text read at the console. That single rule led to two type scales instead of one.</p>
-      <div class="dist">
+      <div class="fig"><div class="dist">
         <div><div class="who">Product Specialist · ~0.7 m</div><div class="s1">Console scale for labels, lists and inputs. Body text 14 to 16 px.</div><div class="n">Console/Body/M · 16 / 24</div></div>
         <div><div class="who">Surgeon · ~2 m</div><div class="s2">9.2 <small>mm</small></div><div class="n">Surgical/Value/XL · 48 / 62 · nothing below 26 px</div></div>
-      </div>
+      </div></div>
       <p>Every screen is built from four blocks, so each person always knows where to look:</p>
-      <div class="lay"><div class="h">Header · 72 px · shared</div><div class="m">Main port · 1560 × 936 · surgeon</div><div class="p">Side panel · 360 px · technician</div><div class="f">Footer · 72 px · shared</div></div>
+      <div class="fig"><div class="lay"><div class="h">Header · 72 px · shared</div><div class="m">Main port · 1560 × 936 · surgeon</div><div class="p">Side panel · 360 px · technician</div><div class="f">Footer · 72 px · shared</div></div></div>
     </div>
     <ul class="tl">
       <li>1920 × 1080 cart monitor, 100–1000 lux surgical light.</li>
@@ -221,18 +256,18 @@
   </div>
 </section>
 
-<section class="ds-sec">
+<section class="ds-sec cs-sec">
   <div class="lab"><span>07</span>Method</div>
   <div>
     <h3>Inspired by Atomic Design</h3>
     <div class="full">
       <p>Brad Frost's Atomic Design gave the system its structure. Small, single-purpose pieces combine into larger ones, and the same structure maps directly onto the Figma library, which keeps it easy for developers to follow.</p>
     </div>
-    <div class="atom">
+    <div class="fig"><div class="atom">
       <div><b>Atoms</b><span>Colour, icons, type, spacing, grid</span></div>
       <div><b>Molecules</b><span>Buttons, inputs, steppers, value chips</span></div>
       <div><b>Organisms</b><span>Header, main port, side panel, modal</span></div>
-    </div>
+    </div></div>
 
     <ul class="tl">
       <li>Atomic Design structure (atoms → molecules → organisms), mirrored one-to-one in Figma.</li>
@@ -240,14 +275,14 @@
   </div>
 </section>
 
-<section class="ds-sec">
+<section class="ds-sec cs-sec">
   <div class="lab"><span>08</span>Principles</div>
   <div>
     <h3>Colour: brand is not a signal</h3>
     <div class="full">
       <p>Colour was the first problem I tackled. My first instinct was the company's corporate identity, where amber yellow is the primary brand colour. But in surgical workflows amber and yellow universally mean caution. Using the same colour for branding would blur the most important clinical information on the screen.</p>
       <p>Instead of forcing the corporate identity into the interface, I proposed separating brand colours from semantic colours. Ortho Rev's product branding was being developed at the same time, which gave us room to give the orthopaedic platform its own colour.</p>
-      <div class="shift"><i style="background:#D89B1D"></i>Corporate amber<em>→</em><i style="background:#5097D4"></i>Ortho Rev blue</div>
+      <div class="fig"><div class="shift"><i style="background:#D89B1D"></i>Corporate amber<em>→</em><i style="background:#5097D4"></i>Ortho Rev blue</div>
       <p>We kept to one primary colour, with no secondary or accent palette, and kept every semantic colour reserved for its meaning only:</p>
       <div class="sem">
         <div><i style="background:#FF0000"></i>Error<br><small>#FF0000</small></div>
@@ -255,7 +290,7 @@
         <div><i style="background:#E9D502"></i>Caution<br><small>#E9D502</small></div>
         <div><i style="background:#00C950"></i>Success<br><small>#00C950</small></div>
         <div><i style="background:#5097D4"></i>Brand · process, info<br><small>#5097D4</small></div>
-      </div>
+      </div></div>
       <ul class="dots">
         <li>Brand blue is used for primary actions; text uses a tint of the brand blue rather than pure white.</li>
         <li>Contrast checked against WCAG AA and AAA.</li>
@@ -270,7 +305,7 @@
   </div>
 </section>
 
-<section class="ds-sec">
+<section class="ds-sec cs-sec">
   <div class="lab"><span>09</span>Principles</div>
   <div>
     <h3>Three principles for a shared screen</h3>
@@ -286,10 +321,11 @@
       <li>Glanceability: readable in a few seconds through hierarchy, size and colour.</li>
       <li>Role-based: clinical data up front for the surgeon, technical detail for the specialist.</li>
     </ul>
+    <div class="media"><span>Illustration · The three principles on a screen</span></div>
   </div>
 </section>
 
-<section class="ds-sec">
+<section class="ds-sec cs-sec">
   <div class="lab"><span>10</span>System</div>
   <div>
     <h3>Building the system</h3>
@@ -306,10 +342,11 @@
       <li>Two token layers: Primitives → Alias. Components use Alias only.</li>
       <li>Two type scales (Console 20 styles, Surgical 14), 2 px spacing grid, two icon sets.</li>
     </ul>
+    <div class="media"><span>Video · Component library walkthrough</span></div>
   </div>
 </section>
 
-<section class="ds-sec">
+<section class="ds-sec cs-sec">
   <div class="lab"><span>11</span>Challenges</div>
   <div>
     <h3>Hard calls</h3>
@@ -325,19 +362,20 @@
       <li>One type scale for two distances → Console and Surgical scales.</li>
       <li>Opinion-based reviews → written principles and tokens as the shared reference.</li>
     </ul>
+    <div class="media"><span>Image · Before and after</span></div>
   </div>
 </section>
 
-<section class="ds-sec">
+<section class="ds-sec cs-sec">
   <div class="lab"><span>12</span>Outcome</div>
   <div>
     <h3>What was delivered</h3>
-    <div class="nums">
+    <div class="fig"><div class="nums">
       <div><b>169</b><span>Tokens (92 primitive, 77 alias)</span></div>
       <div><b>34</b><span>Text styles in two scales</span></div>
       <div><b>152</b><span>Icons (95 general, 57 contextual)</span></div>
       <div><b>29</b><span>Components (22 molecules, 7 organisms)</span></div>
-    </div>
+    </div></div>
     <p class="full" style="margin-top:18px">Alongside the library: full documentation for every component, and an AI maintenance agent that keeps the system clean as it grows.</p>
     <ul class="tl" style="margin-top:18px">
       <li>Token library, two type scales, two icon sets, 29 documented components, plus a maintenance agent.</li>

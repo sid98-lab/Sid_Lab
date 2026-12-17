@@ -141,6 +141,41 @@ footer{display:block;padding:0 0 30px;margin-top:80px}
 
 @media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:620px){header{padding:20px 20px 0}main{padding:0 20px 60px}.grid{grid-template-columns:1fr;gap:26px}nav{gap:16px}nav a{font-size:14px}.logo{width:52px}.tabs{padding:36px 0 34px}.row{grid-template-columns:1fr}#case{padding:80px 20px 50px}#case .cx{right:20px}footer{padding:22px 20px}}
+
+/* content page template (title, media box, meta row, airy sections) */
+#case .ci:has(.cs){max-width:880px}
+#case .cs h2.cs-t{font-size:clamp(28px,3.2vw,38px);font-weight:400;line-height:1.2;letter-spacing:-.01em;margin:0 0 30px;max-width:none}
+.cs .media{background:#f0f0f0;border-radius:24px;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;overflow:hidden;margin:36px 0 0;color:#a3a3a3;font-size:14px;text-align:center;padding:20px}
+.cs .media.cs-hero{margin:0}
+.cs .media.cs-hero span{font-size:clamp(26px,3.4vw,40px);font-weight:500;letter-spacing:-.015em;color:#1d1d1d}
+.cs .media img,.cs .media video{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.cs .media.fill{padding:0}.cs .media.fill img,.cs .media.fill video{width:100%;height:100%;max-height:none;object-fit:cover}
+.cs .fig{background:#f0f0f0;border-radius:24px;padding:clamp(22px,4vw,48px);margin:36px 0 0}
+.cs .fig>:first-child{margin-top:0}.cs .fig>:last-child{margin-bottom:0}
+.cs .meta4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:44px 0 0}
+.cs .meta4 div{font-size:14px;line-height:1.75;color:#8a8a8a}
+.cs .meta4 b{display:block;font-weight:400;color:#111;margin-bottom:8px}
+.cs .cs-sec{margin:120px 0 0}
+#case .cs .cs-sec h3{font-size:22px;font-weight:400;letter-spacing:-.005em;margin:0 0 14px;color:#111}
+#case .cs p,.cs ul.pts li{font-size:16px;line-height:1.75;color:#8a8a8a;max-width:68ch}
+#case .cs p{margin:0 0 14px}
+.cs ul.pts{padding-left:18px;margin:0 0 14px}
+.cs ul.pts li{margin:0 0 4px}
+#case .cs p b,.cs ul.pts b{color:#333;font-weight:500}
+.cs .tags{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+.cs .tags span{background:#f0f0f0;border-radius:999px;padding:6px 14px;font-size:13px;color:#555}
+#case .cs p.end{margin:120px 0 0;font-size:14px}
+#case .cs p.end a{color:#111;border-bottom:1px solid #111;padding-bottom:2px}
+#case .cs .draft{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#b05a2a;border:1px solid #e0b9a2;border-radius:999px;padding:3px 12px;margin:0 0 18px}
+.cs .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,2vw,24px);width:100%;max-width:640px}
+.cs .trio figure{margin:0;text-align:center}
+.cs .trio img{width:100%;height:auto;image-rendering:pixelated}
+.cs .trio figcaption{font-size:13px;color:#8a8a8a;margin-top:4px}
+.cs table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.6;margin:24px 0 0}
+.cs th,.cs td{text-align:left;padding:14px 16px 14px 0;border-bottom:1px solid #e8e8e8;vertical-align:top;color:#8a8a8a}
+.cs th{font-weight:400;color:#111}
+.cs td:first-child{color:#333}
+@media(max-width:620px){.cs .meta4{grid-template-columns:1fr 1fr;gap:22px}.cs .cs-sec{margin-top:84px}.cs .media,.cs .fig{border-radius:16px}}
 </style>
 </head>
 <body>

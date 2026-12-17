@@ -1,94 +1,65 @@
-<style>
-#case .ci:has(.st){max-width:680px}
-.st{padding:10px 0 40px}
-#case .st .k{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#8d8d8d;margin:0 0 16px}
-#case .st h2{font-size:clamp(34px,5vw,56px);font-weight:500;line-height:1.08;letter-spacing:-.015em;margin:0 0 10px}
-#case .st .sub{font-size:18px;color:#777;margin:0 0 8px}
-#case .st .meta{font-size:13px;color:#999;margin:0 0 56px;padding-bottom:28px;border-bottom:1px solid #e6e6e6}
-#case .st p{font-size:19px;line-height:1.78;color:#1d1d1d;margin:0 0 22px;max-width:none}
-#case .st h3{font-size:22px;font-weight:500;margin:64px 0 26px;text-align:center;letter-spacing:.01em}
-#case .st h4{font-size:15px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#777;margin:52px 0 20px}
-#case .st h4 span{color:#bbb;margin-right:10px;font-weight:400}
-#case .st .end{text-align:center;color:#999;font-size:14px;letter-spacing:.2em;margin:56px 0 0}
-#case .st .note{font-style:italic}
-#case .st .end a{color:#111;border-bottom:1px solid #111;padding-bottom:2px}
-#case .st .vid{display:flex;align-items:center;gap:22px;background:#0b0b0b;color:#fff;padding:28px 30px;margin:36px 0 40px;text-decoration:none;border:0}
-#case .st .vid:hover{background:#000}
-#case .st .vid i{flex:none;width:64px;height:64px;border-radius:50%;border:1.5px solid #fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:20px;padding-left:4px}
-#case .st .vid b{display:block;font-size:20px;font-weight:500;margin-bottom:4px}
-#case .st .vid span{font-size:14px;color:#aaa;line-height:1.5}
-#case .st figure{margin:34px 0}
-#case .st figure img{display:block;width:100%;height:auto}
-#case .st figcaption{font-size:13px;color:#8d8d8d;margin-top:10px;line-height:1.5}
-#case .st .pages figure{margin:0 0 18px}
-#case .st .cover{max-width:420px;margin:34px auto}
-@media(max-width:620px){#case .st p{font-size:17px;line-height:1.72}}
-#case .st .zones{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 22px}
-#case .st .zones div{border:1px solid #e3e3e3;padding:14px 16px;font-size:15px;line-height:1.5;color:#333}
-#case .st .zones b{display:block;margin-bottom:4px}
-#case .st .zones i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
-@media(max-width:620px){#case .st .zones{grid-template-columns:1fr}}
-#case .st ul.kit{list-style:none;padding:0;margin:0 0 22px;display:flex;flex-wrap:wrap;gap:8px}
-#case .st ul.kit li{border:1px solid #d6d6d6;padding:5px 12px;font-size:14px;color:#333}
-
-#case .st .draft{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#b05a2a;border:1px solid #e0b9a2;padding:3px 10px;margin:0 0 18px}
-#case .st .ph{border:1px dashed #c9c9c9;background:#fafafa;color:#8d8d8d;font-size:14px;line-height:1.5;text-align:center;padding:48px 24px;margin:34px 0}
-#case .st .ph b{display:block;color:#555;font-weight:600;margin-bottom:4px}
-#case .st .gifs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:34px 0 8px}
-#case .st .gifs figure{margin:0;background:#f4f4f4;text-align:center}
-#case .st .gifs img{width:100%;height:auto;image-rendering:pixelated}
-#case .st .gifs figcaption{padding:0 0 12px;margin:0}
-#case .st table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5;margin:0 0 22px}
-#case .st th,#case .st td{text-align:left;padding:12px 14px 12px 0;border-bottom:1px solid #e6e6e6;vertical-align:top}
-#case .st th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8d8d8d;font-weight:500}
-#case .st ol.flow{list-style:none;padding:0;margin:0 0 22px;display:flex;flex-wrap:wrap;gap:8px;counter-reset:f}
-#case .st ol.flow li{counter-increment:f;border:1px solid #d6d6d6;padding:6px 12px;font-size:14px}
-#case .st ol.flow li::before{content:counter(f,decimal-leading-zero) "  ";color:#aaa}
-#case .st ul.pts{padding-left:20px;margin:0 0 22px}
-#case .st ul.pts li{font-size:18px;line-height:1.7;margin:0 0 8px}
-@media(max-width:620px){#case .st .gifs{grid-template-columns:1fr 1fr}#case .st ul.pts li{font-size:16px}}
-</style>
-<article class="st">
+<article class="cs">
 <p class="draft">Draft</p>
-<p class="k">AI Build · Wear OS</p>
-<h2>Crew</h2>
-<p class="sub">AI agents as crew members you call from your wrist</p>
-<p class="meta">Wear OS app for Galaxy Watch 4 Classic · Designed in Figma with the M3 Wear OS kit, built with Claude · v0.2 · 2026</p>
-<div class="gifs">
-<figure><img src="thumbs/crew-scribe-listening.gif" alt="Scribe listening, eyes open, holding a book"><figcaption>Listening</figcaption></figure>
-<figure><img src="thumbs/crew-scribe-writing.gif" alt="Scribe writing in the book with eyes half closed"><figcaption>Writing</figcaption></figure>
-<figure><img src="thumbs/crew-scribe-completed.gif" alt="Scribe smiling with the book put away"><figcaption>Completed</figcaption></figure>
+<h2 class="cs-t">Crew: AI agents you call from your wrist</h2>
+<div class="media cs-hero">
+  <div class="trio">
+    <figure><img src="thumbs/crew-scribe-listening.gif" alt="Scribe listening, eyes open, holding a book"><figcaption>Listening</figcaption></figure>
+    <figure><img src="thumbs/crew-scribe-writing.gif" alt="Scribe writing in the book"><figcaption>Writing</figcaption></figure>
+    <figure><img src="thumbs/crew-scribe-completed.gif" alt="Scribe smiling with the book put away"><figcaption>Completed</figcaption></figure>
+  </div>
 </div>
-<p class="vnote">Scribe, the first crew member, in its three moods.</p>
-<p>Crew is a Wear OS app that lets me start AI agents from my watch, any time. The agents do the work in the cloud and save results to Notion. The watch is only the launcher and a quick glance at status. Reading and editing happen later, on a laptop.</p>
+<div class="meta4">
+  <div><b>Role</b>Concept, UI, characters and testing</div>
+  <div><b>Timeline</b>Dec 2026</div>
+  <div><b>Team</b>Sibi Siddharth<br>Claude (code)</div>
+  <div><b>Tools</b>Figma<br>M3 Wear OS kit<br>Kotlin<br>Claude<br>Notion</div>
+</div>
 
-<h4><span>01</span>Why</h4>
-<p>Most AI tools look like dashboards full of text, and a lot of the talk around AI frames it as a threat to people's work. I wanted to try the opposite: agents that feel like pals. Each one is a character with a role, a personality and moods you can read at a glance, rather than a log of what it did.</p>
+<section class="cs-sec">
+  <h3>Overview</h3>
+  <p>Crew is a Wear OS app for my Galaxy Watch 4 Classic. I tap a project on the watch and its agents do the work in the cloud, saving results to Notion. The watch only starts the work and shows its status. Reading and editing happen later, on a laptop.</p>
+</section>
 
-<h4><span>02</span>Projects and crew</h4>
-<p>Projects are the jobs I want done. Each has an illustrated icon. Crew members are the characters who do the work. One character per role is reused across projects, and each project gives it a brief I write in Notion. Same character, different context, so the crew stays small and changing an agent's behaviour doesn't need new code.</p>
-<table>
-<tr><th>Project</th><th>What it does</th><th>Crew</th></tr>
-<tr><td>N1 Catcher</td><td>Speak a dream; get it written up, interpreted and turned into a mood palette</td><td>Scribe → Interpreter → Visualiser</td></tr>
-<tr><td>Everyday quest</td><td>Daily digest of AI news related to product design</td><td>Coming soon</td></tr>
-</table>
+<section class="cs-sec">
+  <h3>Why</h3>
+  <p>Most AI tools are dashboards full of text, and much of the talk around AI frames it as a threat to people's work. I wanted agents that feel like pals: characters with roles and moods you can read at a glance.</p>
+  <div class="media"><span>Illustration · Agents as characters, not dashboards</span></div>
+</section>
 
-<h4><span>03</span>The key decision: no schedules</h4>
-<p>The first plan had agents running on a schedule, with the watch asking "Run now?". I dropped it. Dreams and ideas don't arrive on time, and a reminder I'd learn to swipe away would defeat the point. Every agent now runs only when I call it, with a talk button on the watch.</p>
+<section class="cs-sec">
+  <h3>Projects and crew</h3>
+  <p>Projects are the jobs I want done. Crew members are the characters who do them. Each character is reused across projects with a brief I write in Notion, so the crew stays small and changing an agent needs no new code.</p>
+  <table>
+    <tr><th>Project</th><th>What it does</th><th>Crew</th></tr>
+    <tr><td>N1 Catcher</td><td>Speak a dream; it's written up, interpreted and turned into visuals</td><td>Scribe, Interpreter, Visualiser</td></tr>
+    <tr><td>Everyday quest</td><td>Daily digest of AI news for product design</td><td>Coming soon</td></tr>
+  </table>
+</section>
 
-<h4><span>04</span>Designing for a 212dp circle</h4>
-<p>I measured the watch's real screen at 212dp wide, not the size I'd assumed, and designed every screen to that. Touch targets are at least 48dp, text stays inside the round safe zone, and the watch never asks you to read more than a line or two, because holding your arm up gets tiring. Testing on the watch confirmed 96dp as the right size for a character. Risky actions use hold-to-approve, so a stray tap can't start them.</p>
-<p>The N1 flow on the watch:</p>
-<ol class="flow"><li>Projects carousel</li><li>Talk</li><li>Capture</li><li>Writing</li><li>Preview</li><li>Save</li><li>Done</li></ol>
-<div class="ph"><b>Figma screens: Claude + Wear OS</b>The N1 flow on round watch frames, from the projects carousel to Done.</div>
+<section class="cs-sec">
+  <h3>No schedules</h3>
+  <p>The first plan had agents running on a schedule. I dropped it: dreams and ideas don't arrive on time, and a reminder I'd learn to swipe away defeats the point. Every agent runs only when I call it, with a talk button on the watch.</p>
+  <div class="media"><span>Video · Calling Scribe from the watch</span></div>
+</section>
 
-<h4><span>05</span>Characters</h4>
-<p>Scribe carries a book, a scarf and a walkie-talkie. I used AI to explore the character, then vectorised and refined it, and animated three moods with Figma's motion tools: Listening, Writing and Completed. The moods are rendered as frames for the watch.</p>
-<p>The characters are entirely original, with a blue and terracotta palette and dithered backgrounds, so they read as Crew's own and not as any existing brand's mascot.</p>
+<section class="cs-sec">
+  <h3>Designing for a 212dp circle</h3>
+  <p>I measured the real screen at 212dp and designed to it: touch targets of at least 48dp, text inside the round safe zone, and no more than a line or two to read. On-device testing confirmed 96dp for a character. Risky actions use hold-to-approve.</p>
+  <div class="tags"><span>Projects</span><span>Talk</span><span>Capture</span><span>Writing</span><span>Preview</span><span>Save</span><span>Done</span></div>
+  <div class="media"><span>Figma screens · The N1 flow on round watch frames</span></div>
+</section>
 
-<h4><span>06</span>Status</h4>
-<p><b>v0.1</b> was a practice app to test Scribe's animation on the watch. <b>v0.2</b> runs the full N1 flow with real voice recording and sample text in place of the AI. Next is the crew server (transcription, Claude agents and Notion), then connecting the watch over LTE.</p>
-<p class="vnote">A personal project, not affiliated with Anthropic.</p>
-<ul class="kit"><li>Figma</li><li>M3 Wear OS kit</li><li>Kotlin</li><li>Compose for Wear OS</li><li>Claude</li><li>Notion</li></ul>
-<p class="end"><a href="https://github.com/sid98-lab/CREW" target="_blank" rel="noopener">VIEW THE CODE ON GITHUB →</a></p>
+<section class="cs-sec">
+  <h3>Characters</h3>
+  <p>Scribe carries a book, a scarf and a walkie-talkie. I explored it with AI, then vectorised and refined it, and animated three moods with Figma's motion tools. The palette is blue and terracotta with dithered backgrounds, so the crew reads as its own and not as any brand's mascot.</p>
+  <div class="media"><span>Illustration · Scribe's expression chart</span></div>
+</section>
+
+<section class="cs-sec">
+  <h3>Status</h3>
+  <p><b>v0.1</b> tested Scribe's animation on the watch. <b>v0.2</b> runs the full N1 flow with real voice recording and sample text in place of the AI. Next is the crew server: transcription, Claude agents and Notion.</p>
+  <p>A personal project, not affiliated with Anthropic.</p>
+</section>
+
+<p class="end"><a href="https://github.com/sid98-lab/CREW" target="_blank" rel="noopener">View the code on GitHub →</a></p>
 </article>

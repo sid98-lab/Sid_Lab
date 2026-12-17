@@ -9,7 +9,7 @@ T={'01':'Ortho Rev Design System','02':'Ortho Rev Intra-op – Revision GUI','03
 cases={}
 for k,t in T.items():
     f=os.path.join(D,'case-studies',k+'.html')
-    cases[k]=open(f,encoding='utf-8').read() if os.path.exists(f) else f'<h2>{t}</h2><p class="sub">Case study coming soon.</p>'
+    cases[k]=open(f,encoding='utf-8').read() if os.path.exists(f) else f'<article class="cs"><h2 class="cs-t">{t}</h2><div class="media cs-hero"><span>Case study coming soon</span></div></article>'
 src=open(os.path.join(D,'portfolio.src.html'),encoding='utf-8').read()
 data=json.dumps(cases,ensure_ascii=False).replace('</','<\\/')
 out=re.sub(r'/\*CASES\*/.*?/\*END\*/',lambda m:'/*CASES*/'+data+'/*END*/',src,count=1,flags=re.S)
